@@ -19,7 +19,10 @@ const CONFIG = {
 // --------------------------------------------------------------------------
 
 const TR_BASE = `https://secure.thinkreservations.com/${CONFIG.tr}/reservations`;
-const track = (event, data = {}) => { (window.dataLayer = window.dataLayer || []).push({ event, ...data }); };
+const track = (event, data = {}) => {
+  (window.dataLayer = window.dataLayer || []).push({ event, ...data });
+  if (typeof window.gtag === 'function') window.gtag('event', event, data);
+};
 
 const iso = (d) => {
   const p = (n) => String(n).padStart(2, '0');
