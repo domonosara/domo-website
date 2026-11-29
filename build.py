@@ -132,7 +132,7 @@ SUITES = {
         amen=['550 sq ft', 'King bed', 'L-shaped sofa', 'Deluxe inflatable queen bed for a third guest', 'Built-in desk', 'Blackout curtains', 'Premium linens',
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
-        gallery=['054', '069', '062', '068', '071', '073', '064', '053', '140'],
+        gallery=['054', '069', '062', '068', '073', '064', '053', '071', '072', '074', '078', '140'],
         note='Priced for two guests. A third guest can stay on a deluxe inflatable queen bed for $75 per night plus tax.',
     ),
     'loft-suite': dict(
@@ -149,7 +149,7 @@ SUITES = {
         amen=['350 sq ft', 'Queen bed in the loft', 'Antique Balinese door', 'Premium linens',
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
-        gallery=['111', '107', '109', '181', '180', '175', '136', '137', '173', '174', '177', '178'],
+        gallery=['111', '107', '109', '181', '180', '175', '136', '137', '174', '179', '177', '178'],
         note='The Loft’s open staircase means it isn’t recommended for children under five.',
     ),
     'queen-suites': dict(
@@ -166,7 +166,7 @@ SUITES = {
         amen=['550 sq ft', 'Two bedrooms, each with a queen bed', 'Private outdoor patio', 'Blackout curtains', 'Premium linens',
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
-        gallery=['040', '041', '036', '037', '039', '045', '032', '033', '034', '035', '047', '048'],
+        gallery=['040', '041', '036', '037', '039', '045', '032', '033', '034', '035', '048', '173'],
         note='Priced for two guests and sleeps up to four. Each guest beyond two is $75 per night plus tax.',
     ),
     'corner-suite': dict(
