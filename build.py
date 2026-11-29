@@ -167,7 +167,7 @@ SUITES = {
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
         gallery=['040', '041', '036', '037', '039', '045', '032', '033', '034', '035', '047', '048'],
-        note='Two-bedroom suites sleep a maximum of four guests.',
+        note='Priced for two guests and sleeps up to four. Each guest beyond two is $75 per night plus tax.',
     ),
     'corner-suite': dict(
         name='Corner Suite', h1='Two-Bedroom Corner Suites', kind='2 bedrooms, 2 baths', beds='Queen or king beds', sleeps='Sleeps up to 4', sqft=500,
@@ -240,7 +240,7 @@ def faq_data(pg):
         ]),
         ('The suites', [
             ('Do the suites have kitchens?', 'Every suite has a living room and a fully equipped kitchenette with a small refrigerator, stove, toaster, blender and coffee maker.'),
-            ('How many guests can stay in each suite?', f'One-bedroom suites are designed for two guests. The <a href="{L("king-suite")}">King Suite</a> can take a third guest on a deluxe inflatable queen bed for $75 per night plus tax. Two-bedroom suites (<a href="{L("queen-suites")}">Queen</a> and <a href="{L("corner-suite")}">Corner</a>) sleep up to four.'),
+            ('How many guests can stay in each suite?', f'One-bedroom suites are designed for two guests. The <a href="{L("king-suite")}">King Suite</a> can take a third guest on a deluxe inflatable queen bed for $75 per night plus tax. Two-bedroom suites (<a href="{L("queen-suites")}">Queen</a> and <a href="{L("corner-suite")}">Corner</a>) sleep up to four. In the Queen Suites, each guest beyond two is $75 per night plus tax.'),
             ('Do the rooms have air-conditioning?', 'Yes. Every suite has its own individually controlled, energy-efficient A/C unit.'),
             ('Is the Wi-Fi reliable enough to work?', 'Yes. We run internet from three providers, so if one goes down we switch to another, and a whole-hotel generator keeps the lights and the Wi-Fi on during outages.'),
             ('Can I drink the water?', 'Our water runs through a six-stage filtration system.'),
@@ -1143,7 +1143,7 @@ def policies():
     <h2>Children</h2>
     <p>Domo Hotel is a small boutique hotel designed for an adult experience. While the hotel is kid-friendly, it may not provide the range of amenities or activities typically found at family hotels. We recommend Domo for families who prefer a relaxed setting focused on beach and nature experiences.</p>
     <h2>Room occupancy and additional guests</h2>
-    <p>Our one-bedroom units are designed for 2 guests. The King Suite can accommodate a third guest on a deluxe inflatable queen bed for $75 per night plus taxes; the Loft Suite sleeps 2. The Loft Suite is not recommended for children under the age of 5. Our two-bedroom units have a maximum occupancy of 4 guests.</p>
+    <p>Our one-bedroom units are designed for 2 guests. The King Suite can accommodate a third guest on a deluxe inflatable queen bed for $75 per night plus taxes; the Loft Suite sleeps 2. The Loft Suite is not recommended for children under the age of 5. Our two-bedroom units have a maximum occupancy of 4 guests. In the Queen Suites, each guest beyond the first two is $75 per night plus taxes.</p>
     <h2>Pets and service animals</h2>
     <p>No pets, including service animals, are permitted on Domo property.</p>
     <h2>Non-smoking hotel</h2>
