@@ -670,6 +670,7 @@ GALLERY = [
     ('184', 'The arches', 'Arched white corridor at Domo with black-and-white tile and round mirrors'),
     ('111', 'The Loft Suite', 'Loft Suite through its carved teal door: living room, arched doorway and floating wooden stairs'),
     ('105', 'The cabanas', 'Striped cushions in a whitewashed arched cabana by the pool'),
+    ('168', 'The outdoor shower', 'Copper rain shower over green herringbone tile, framed by palms'),
     ('157', 'Surf mornings', 'Two guests on a motorbike with a surfboard outside the Domo sign'),
     ('112', 'The neighbours', 'A howler monkey in the trees above Domo'),
 ]
