@@ -127,13 +127,13 @@ SUITES = {
         desc='550 sq ft one-bedroom King Suite at Domo Hotel Boutique in Nosara, Costa Rica: high ceilings, kitchenette, living room and king bedroom. Sleeps up to 3. 5.0 on Google from 100 reviews.',
         body=[
             'Up on the second floor, the King Suites are the most spacious of our one-bedroom suites. High ceilings and tall arched windows bring in the light and the treetops; Moroccan lanterns, hand-laid tile and warm wood bring it back down to earth.',
-            'Come in through the archway to a living room with an L-shaped sofa (it doubles as a twin bed for a third guest) and a fully equipped kitchenette for smoothies, coffee or a quiet dinner in. The king bedroom has a built-in desk, blackout curtains and premium linens, and the bathroom is finished in Domo’s signature tile.',
+            'Come in through the archway to a living room with an L-shaped sofa and a fully equipped kitchenette for smoothies, coffee or a quiet dinner in. The king bedroom has a built-in desk, blackout curtains and premium linens, and the bathroom is finished in Domo’s signature tile.',
         ],
-        amen=['550 sq ft', 'King bed', 'L-shaped sofa (twin bed for a third guest)', 'Built-in desk', 'Blackout curtains', 'Premium linens',
+        amen=['550 sq ft', 'King bed', 'L-shaped sofa', 'Deluxe inflatable queen bed for a third guest', 'Built-in desk', 'Blackout curtains', 'Premium linens',
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
         gallery=['054', '069', '062', '068', '071', '073', '064', '053', '140'],
-        note='One-bedroom suites are priced for two guests; a third guest is $80 per night plus tax.',
+        note='Priced for two guests. A third guest can stay on a deluxe inflatable queen bed for $75 per night plus tax.',
     ),
     'loft-suite': dict(
         name='Loft Suite', h1='Loft Suite', kind='1 bedroom', beds='Queen bed', sleeps='Sleeps 2', sqft=350,
@@ -240,7 +240,7 @@ def faq_data(pg):
         ]),
         ('The suites', [
             ('Do the suites have kitchens?', 'Every suite has a living room and a fully equipped kitchenette with a small refrigerator, stove, toaster, blender and coffee maker.'),
-            ('How many guests can stay in each suite?', f'One-bedroom suites are designed for two guests. The <a href="{L("king-suite")}">King Suite</a> can take a third guest on the L-shaped sofa for $80 per night plus tax. Two-bedroom suites (<a href="{L("queen-suites")}">Queen</a> and <a href="{L("corner-suite")}">Corner</a>) sleep up to four.'),
+            ('How many guests can stay in each suite?', f'One-bedroom suites are designed for two guests. The <a href="{L("king-suite")}">King Suite</a> can take a third guest on a deluxe inflatable queen bed for $75 per night plus tax. Two-bedroom suites (<a href="{L("queen-suites")}">Queen</a> and <a href="{L("corner-suite")}">Corner</a>) sleep up to four.'),
             ('Do the rooms have air-conditioning?', 'Yes. Every suite has its own individually controlled, energy-efficient A/C unit.'),
             ('Is the Wi-Fi reliable enough to work?', 'Yes. We run internet from three providers, so if one goes down we switch to another, and a whole-hotel generator keeps the lights and the Wi-Fi on during outages.'),
             ('Can I drink the water?', 'Our water runs through a six-stage filtration system.'),
@@ -1143,7 +1143,7 @@ def policies():
     <h2>Children</h2>
     <p>Domo Hotel is a small boutique hotel designed for an adult experience. While the hotel is kid-friendly, it may not provide the range of amenities or activities typically found at family hotels. We recommend Domo for families who prefer a relaxed setting focused on beach and nature experiences.</p>
     <h2>Room occupancy and additional guests</h2>
-    <p>Our one-bedroom units are designed for 2 guests. Additional guests can be added for a nightly rate of $80 plus taxes. The Loft Suite is not recommended for children under the age of 5. Our two-bedroom units have a maximum occupancy of 4 guests.</p>
+    <p>Our one-bedroom units are designed for 2 guests. The King Suite can accommodate a third guest on a deluxe inflatable queen bed for $75 per night plus taxes; the Loft Suite sleeps 2. The Loft Suite is not recommended for children under the age of 5. Our two-bedroom units have a maximum occupancy of 4 guests.</p>
     <h2>Pets and service animals</h2>
     <p>No pets, including service animals, are permitted on Domo property.</p>
     <h2>Non-smoking hotel</h2>
