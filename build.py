@@ -166,7 +166,7 @@ SUITES = {
         amen=['550 sq ft', 'Two bedrooms, each with a queen bed', 'Private outdoor patio', 'Blackout curtains', 'Premium linens',
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
-        gallery=['040', '041', '036', '037', '039', '045', '032', '033', '034', '035', '048', '173'],
+        gallery=['040', '041', '036', '037', '039', '045', '032', '033', '034', '035', '048', '173', 'q1174', 'q1139'],
         note='Priced for two guests and sleeps up to four. Each guest beyond two is $75 per night plus tax.',
     ),
     'corner-suite': dict(
