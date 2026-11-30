@@ -578,7 +578,7 @@ def home():
     <div class="wrap">
       <div class="reviews-head">
         <div>
-          <p class="eyebrow">5.0 on Google from {REVIEWS} reviews</p>
+          <p class="eyebrow">5.0 ★ on Google from {REVIEWS} reviews</p>
           <h2>Guests come for the design.<br>They write about the people.</h2>
         </div>
         <div class="score"><span class="big">5.0</span><span>{STARS}<span style="display:block">{REVIEWS} reviews on Google<br>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT} reviews)</span></span></div>
@@ -1001,7 +1001,7 @@ def reviews():
     <div class="wrap">
       <p class="crumbs"><a href="{pg.link('')}">Home</a> / Reviews</p>
       <div class="reviews-head">
-        <div><h1>5.0 on Google.<br>{REVIEWS} reviews.</h1>
+        <div><h1>5.0 ★ on Google.<br>{REVIEWS} reviews.</h1>
         <p class="lede" style="max-width:680px">Honeymoons, family trips, surf weeks and quiet escapes. We read every review, and the same thing comes up again and again: not the pool or the arches, but the people who looked after our guests. A 5.0 rating across more than a hundred Google reviews isn’t luck. It’s a team that cares how every guest feels.</p></div>
         <div class="score"><span class="big">5.0</span><span>{STARS}<span style="display:block">{REVIEWS} reviews on Google<br>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT})</span></span></div>
       </div>
