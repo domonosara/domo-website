@@ -36,6 +36,9 @@ REVIEW_COUNT = 105          # exact count (used for structured data)
 REVIEWS = '100+'            # what the site says
 TRIP_SCORE, TRIP_COUNT = '4.9', 91
 GEO = (9.9574058, -85.6717369)
+import hashlib as _h, pathlib as _pl
+# Changes whenever styles or script change, so browsers fetch the new file at once
+ASSET_V = _h.md5((_pl.Path(__file__).parent/'src/styles.css').read_bytes() + (_pl.Path(__file__).parent/'src/main.js').read_bytes()).hexdigest()[:8]
 
 # ---- Tracking: same IDs as the current Squarespace site ---------------------
 GTM = 'GTM-W8SRXSRP'          # fires Google Ads (AW-16796161106) + Microsoft Clarity
@@ -318,7 +321,7 @@ def head(pg, title, desc, og_img='101', ld=None, extra=''):
 <link rel="apple-touch-icon" href="{pg.a('apple-touch-icon.png')}">
 <link rel="preload" href="{pg.a('fonts/lufga-300.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pg.a('fonts/arinoe.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{pg.p}styles.css">
+<link rel="stylesheet" href="{pg.p}styles.css?v={ASSET_V}">
 {extra}
 <script type="application/ld+json">
 {ldjson}
@@ -403,7 +406,7 @@ def footer(pg):
 <a class="wa-float" href="{WA}" aria-label="Chat with Domo on WhatsApp">{I_WA}</a>
 {gate_body() if STAGING else ''}
 {results_panel(pg) if V2 else ''}
-<script src="{pg.p}main.js" defer></script>
+<script src="{pg.p}main.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
@@ -1266,7 +1269,7 @@ def journal_index():
 
 def not_found():
     pg = Page('')  # served at any depth by Cloudflare; uses absolute paths below
-    out = head(pg, 'Page not found | Domo Hotel Boutique', 'This page has moved.').replace('href="assets/', 'href="/assets/').replace('href="styles.css"', 'href="/styles.css"')
+    out = head(pg, 'Page not found | Domo Hotel Boutique', 'This page has moved.').replace('href="assets/', 'href="/assets/').replace('href="styles.css?', 'href="/styles.css?')
     out += f'''
 <body{BODY_ATTR}>
 <main id="main" class="section center"><div class="narrow">
