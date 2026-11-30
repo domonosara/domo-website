@@ -32,9 +32,9 @@ EMAIL = 'reservations@domonosara.com'
 IG = 'https://www.instagram.com/domo.nosara/'
 GOOGLE_REVIEWS = 'https://maps.google.com/?cid=7391384416538039264'
 GOOGLE_WRITE = GOOGLE_REVIEWS
-REVIEW_COUNT = 100          # exact count (used for structured data)
+REVIEW_COUNT = 105          # exact count (used for structured data)
 REVIEWS = '100+'            # what the site says
-TRIP_SCORE, TRIP_COUNT = '4.9', 88
+TRIP_SCORE, TRIP_COUNT = '4.9', 91
 GEO = (9.9574058, -85.6717369)
 
 # ---- Tracking: same IDs as the current Squarespace site ---------------------
@@ -124,7 +124,7 @@ SUITES = {
         short='Our largest one-bedroom: high ceilings, tall arched windows, an L-shaped sofa and a king bedroom with a built-in desk.',
         hero='054', card='055',
         title='King Suite in Nosara, Costa Rica | Domo Hotel Boutique',
-        desc='550 sq ft one-bedroom King Suite at Domo Hotel Boutique in Nosara, Costa Rica: high ceilings, kitchenette, living room and king bedroom. Sleeps up to 3. 5.0 on Google from 100 reviews.',
+        desc='550 sq ft one-bedroom King Suite at Domo Hotel Boutique in Nosara, Costa Rica: high ceilings, kitchenette, living room and king bedroom. Sleeps up to 3. Rated 5.0 on Google from 100+ reviews.',
         body=[
             'Up on the second floor, the King Suites are the most spacious of our one-bedroom suites. High ceilings and tall arched windows bring in the light and the treetops; Moroccan lanterns, hand-laid tile and warm wood bring it back down to earth.',
             'Come in through the archway to a living room with an L-shaped sofa and a fully equipped kitchenette for smoothies, coffee or a quiet dinner in. The king bedroom has a built-in desk, blackout curtains and premium linens, and the bathroom is finished in Domo’s signature tile.',
@@ -495,7 +495,7 @@ def home():
     top_faq = [groups[0][1][0], groups[1][1][0], groups[1][1][1], groups[3][1][1], groups[0][1][1]]
     ld = [hotel_ld(pg)]
     out = head(pg, 'Domo Hotel Boutique | Luxury Boutique Hotel in Nosara, Costa Rica',
-               f'13-suite boutique hotel in Nosara, Costa Rica. Rated 5.0 from {REVIEWS} Google reviews, every one five stars. Suites with kitchens, pool, rancho and concierge. Book direct.', ld=ld)
+               f'13-suite boutique hotel in Nosara, Costa Rica. Rated 5.0 on Google from {REVIEWS} reviews. Suites with kitchens, pool, rancho and concierge. Book direct.', ld=ld)
     out += f'''
 <body class="home"{BODY_ATTR}>
 {header(pg)}
@@ -514,7 +514,7 @@ def home():
 
   <section class="proof" aria-label="Domo at a glance">
     <div class="wrap proof-row">
-      <div class="proof-item"><strong>5.0 ★</strong><span>{REVIEWS} Google reviews. Every one five stars.</span></div>
+      <div class="proof-item"><strong>5.0 ★</strong><span>on Google from {REVIEWS} reviews</span></div>
       <div class="proof-item"><strong>13 suites</strong><span>One and two bedrooms, each with a kitchenette</span></div>
       <div class="proof-item"><strong>A landmark</strong><span>Restored and designed down to the tile</span></div>
       <div class="proof-item"><strong>Your host</strong><span>A guest experience manager and a concierge who says yes</span></div>
@@ -578,7 +578,7 @@ def home():
     <div class="wrap">
       <div class="reviews-head">
         <div>
-          <p class="eyebrow">{REVIEWS} Google reviews · every one five stars</p>
+          <p class="eyebrow">5.0 on Google from {REVIEWS} reviews</p>
           <h2>Guests come for the design.<br>They write about the people.</h2>
         </div>
         <div class="score"><span class="big">5.0</span><span>{STARS}<span style="display:block">{REVIEWS} reviews on Google<br>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT} reviews)</span></span></div>
@@ -695,7 +695,7 @@ def home_v3():
     top_faq = [groups[0][1][0], groups[1][1][0], groups[1][1][1], groups[3][1][1], groups[0][1][1]]
     ld = [hotel_ld(pg)]
     out = head(pg, 'Domo Hotel Boutique | Luxury Boutique Hotel in Nosara, Costa Rica',
-               f'13-suite boutique hotel in Nosara, Costa Rica. Rated 5.0 from {REVIEWS} Google reviews, every one five stars. Suites with kitchens, pool, rancho and concierge. Book direct.', ld=ld)
+               f'13-suite boutique hotel in Nosara, Costa Rica. Rated 5.0 on Google from {REVIEWS} reviews. Suites with kitchens, pool, rancho and concierge. Book direct.', ld=ld)
     slides = ''.join(f'<figure class="slide">{pg.pic(n, alt, "(max-width: 680px) 86vw, 44vw")}<figcaption>{cap}</figcaption></figure>' for n, cap, alt in GALLERY)
     svc = ''.join(f'<figure class="svc-card">{pg.pic(n, alt, "(max-width: 680px) 86vw, (max-width: 1060px) 46vw, 23vw")}<figcaption><h3>{t}</h3><p>{d}</p></figcaption></figure>' for n, t, d, alt in HOSPITALITY_V3)
     quotes = ''.join(f'<blockquote class="glance-q">{STARS}<p>“{esc(q)}”</p><footer>{who} · {ctx}</footer></blockquote>' for q, who, ctx in GLANCE_QUOTES)
@@ -719,7 +719,7 @@ def home_v3():
 
   <section class="proof" aria-label="Domo at a glance">
     <div class="wrap proof-row">
-      <div class="proof-item"><strong>5.0 ★</strong><span>{REVIEWS} Google reviews, all five stars</span></div>
+      <div class="proof-item"><strong>5.0 ★</strong><span>on Google from {REVIEWS} reviews</span></div>
       <div class="proof-item"><strong>13 suites</strong><span>Each with a kitchenette</span></div>
       <div class="proof-item"><strong>A landmark</strong><span>Restored, down to the tile</span></div>
       <div class="proof-item"><strong>Your host</strong><span>Guest experience manager and concierge</span></div>
@@ -756,7 +756,7 @@ def home_v3():
 
   <section class="section bg-dark" id="reviews">
     <div class="wrap">
-      <div class="glance-score"><span class="big">5.0</span><span class="glance-meta">{STARS}<strong>{REVIEWS} Google reviews</strong><span>Every one five stars</span></span></div>
+      <div class="glance-score"><span class="big">5.0</span><span class="glance-meta">{STARS}<strong>{REVIEWS} Google reviews</strong><span>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT} reviews)</span></span></div>
       <div class="glance-quotes">{quotes}</div>
       <p class="glance-links"><a class="btn btn-light" href="{L('reviews')}">Guest stories</a><a class="btn btn-line" href="{GOOGLE_REVIEWS}" rel="noopener" style="color:var(--cream)">Read them on Google</a></p>
     </div>
@@ -992,7 +992,7 @@ def reviews():
     pg = Page('reviews')
     ld = [hotel_ld(pg), breadcrumbs_ld([('Home', ''), ('Reviews', 'reviews')])]
     out = head(pg, f'Guest Reviews: 5.0 from {REVIEWS} Google Reviews | Domo Hotel Boutique, Nosara',
-               f'Domo Hotel Boutique in Nosara, Costa Rica has {REVIEWS} Google reviews, every one five stars, and {TRIP_SCORE}/5 on Tripadvisor. Read what guests say.', og_img='094', ld=ld)
+               f'Domo Hotel Boutique in Nosara, Costa Rica is rated 5.0 on Google from {REVIEWS} reviews and {TRIP_SCORE}/5 on Tripadvisor. Read what guests say.', og_img='094', ld=ld)
     out += f'''
 <body{BODY_ATTR}>
 {header(pg, 'reviews')}
@@ -1001,8 +1001,8 @@ def reviews():
     <div class="wrap">
       <p class="crumbs"><a href="{pg.link('')}">Home</a> / Reviews</p>
       <div class="reviews-head">
-        <div><h1>{REVIEWS} reviews.<br>Every one five stars.</h1>
-        <p class="lede" style="max-width:680px">Honeymoons, family trips, surf weeks and quiet escapes. We read every review, and the same thing comes up again and again: not the pool or the arches, but the people who looked after our guests. A perfect record across more than a hundred Google reviews isn’t luck. It’s a team that cares how every guest feels.</p></div>
+        <div><h1>5.0 on Google.<br>{REVIEWS} reviews.</h1>
+        <p class="lede" style="max-width:680px">Honeymoons, family trips, surf weeks and quiet escapes. We read every review, and the same thing comes up again and again: not the pool or the arches, but the people who looked after our guests. A 5.0 rating across more than a hundred Google reviews isn’t luck. It’s a team that cares how every guest feels.</p></div>
         <div class="score"><span class="big">5.0</span><span>{STARS}<span style="display:block">{REVIEWS} reviews on Google<br>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT})</span></span></div>
       </div>
       <div class="quotes stories">{quotes_html(len(QUOTES), full=True)}</div>
