@@ -1312,17 +1312,27 @@ def build():
         '/queen-suite /queen-suites/ 301', '/corner-suites /corner-suite/ 301', '/king-suites /king-suite/ 301',
         '/about /about-us/ 301', '/contact-us /contact/ 301', '/terms /policies/ 301', '/terms-of-use /policies/ 301',
         '/blog /journal/ 301\n/groups /contact/ 301\n/king-loft /stay/ 301\n/gallery /stay/ 301\n/gallery/* /stay/ 301', '/book ' + TR + ' 302', '/book-now ' + TR + ' 302', '']))
-    (DIST / '_headers').write_text('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Access-Control-Allow-Origin: *\n/*.css\n  Cache-Control: public, max-age=3600\n/*.js\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n' + ('  X-Robots-Tag: noindex, nofollow\n' if STAGING else ''))
+    (DIST / '_headers').write_text('/*.md\n  Content-Type: text/markdown; charset=utf-8\n  X-Robots-Tag: noindex\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Access-Control-Allow-Origin: *\n/*.css\n  Cache-Control: public, max-age=3600\n/*.js\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n' + ('  X-Robots-Tag: noindex, nofollow\n' if STAGING else ''))
     llms = f'''# Domo Hotel Boutique, Nosara, Costa Rica
 
 > {TAGLINE_LEAD} {TAGLINE}
 
-Domo Hotel Boutique is a 13-suite boutique hotel in Nosara, Guanacaste, Costa Rica (in the Playa Pelada neighbourhood), in a restored landmark building with Mediterranean arches and a dome (renovated 2024). It is rated 5.0 from {REVIEWS} Google reviews (every review five stars) and {TRIP_SCORE}/5 on Tripadvisor ({TRIP_COUNT} reviews). Every suite has a living room and kitchenette. There is a courtyard saltwater pool, two poolside cabanas, a thatched rancho lounge, and a concierge who arranges surf lessons, yoga, spa, tours, restaurant reservations and airport transfers. The beach is within walking distance.
+Domo Hotel Boutique is a 13-suite boutique hotel in Nosara, Guanacaste, Costa Rica (in the Playa Pelada neighbourhood), in a restored landmark building with Mediterranean arches and a dome (renovated 2024). It is rated 5.0 from {REVIEWS} Google reviews and {TRIP_SCORE}/5 on Tripadvisor ({TRIP_COUNT} reviews). Every suite has a living room and kitchenette. There is a courtyard saltwater pool, two poolside cabanas, a thatched rancho lounge, and a concierge who arranges surf lessons, yoga, spa, tours, restaurant reservations and airport transfers. The beach is within walking distance.
 
 - Location: 400 m west of the Playa Pelada intersection, Nosara, Guanacaste 50206, Costa Rica ({GEO[0]}, {GEO[1]})
 - Book direct: {TR}
 - WhatsApp: {WA_DISPLAY} · US phone: {US_DISPLAY} · Email: {EMAIL}
 - Check-in 3 pm, check-out 11 am. Non-smoking. No pets. Free parking (limited).
+
+## Who Domo is for
+- Couples who want a small, design-led hotel with a personal concierge rather than a large resort.
+- Surfers: about a five-minute walk to Playa Pelada and about six minutes by car to Playa Guiones; the concierge books surf lessons and boards.
+- Friends and small families: the two-bedroom Queen and Corner suites sleep up to four, each with a living room and kitchenette.
+- Longer stays: every suite has a kitchenette and a living room; the King Suite has a built-in desk.
+- Extra guests: the King Suite takes a third guest on a deluxe inflatable queen bed; Queen and Corner suites sleep up to four. Each guest beyond two is $75 per night plus tax. The Loft Suite sleeps two.
+
+## Plain-text pages
+Every page is also available as Markdown: add index.md to its URL (for example {SITE}/king-suite/index.md).
 
 ## Suites
 ''' + ''.join(f'- [{SUITES[k]["h1"]}]({SITE}/{k}/): {SUITES[k]["kind"]}, {SUITES[k]["beds"].lower()}, {SUITES[k]["sleeps"].lower()}, {SUITES[k]["sqft"]} sq ft. {SUITES[k]["short"]}\n' for k in SUITE_ORDER) + f'''
@@ -1336,10 +1346,42 @@ Domo Hotel Boutique is a 13-suite boutique hotel in Nosara, Guanacaste, Costa Ri
 - [How to get to Nosara]({SITE}/journal/how-to-get-to-nosara/)
 '''
     (DIST / 'llms.txt').write_text(llms)
+    if not PREVIEW:
+        make_markdown_pages()
     # drop source-only files
     for f in ['logo-inline.svg', 'dome-inline.svg']:
         (DIST / 'assets' / f).unlink(missing_ok=True)
     print('built', len(pages), 'pages', '(preview)' if PREVIEW else '(staging)' if STAGING else '')
+
+
+def make_markdown_pages():
+    """Write a Markdown copy of each page (same content as the HTML) at <page>/index.md for AI assistants."""
+    import re as _re
+    from bs4 import BeautifulSoup
+    from markdownify import markdownify
+    for html_path in sorted(DIST.rglob('index.html')):
+        soup = BeautifulSoup(html_path.read_text(), 'html.parser')
+        main = soup.find('main') or soup.body
+        for t in main.select('script, style, noscript, form, svg, button, dialog, .cal'):
+            t.decompose()
+        rel = html_path.parent.relative_to(DIST).as_posix()
+        url = SITE + '/' + (rel + '/' if rel != '.' else '')
+        from urllib.parse import urljoin
+        for a_tag in main.find_all('a', href=True):
+            if not a_tag['href'].startswith(('http', 'mailto:', 'tel:', '#')):
+                a_tag['href'] = urljoin(url, a_tag['href'])
+        title = soup.title.get_text(strip=True) if soup.title else 'Domo Hotel Boutique'
+        desc = soup.find('meta', attrs={'name': 'description'})
+        body = markdownify(str(main), heading_style='ATX', strip=['img'])
+        body = _re.sub(r'\n{3,}', '\n\n', body).strip()
+        head = '# ' + title + '\n\nSource: ' + url + '\n'
+        if desc and desc.get('content'):
+            head += '\n> ' + desc['content'] + '\n'
+        (html_path.parent / 'index.md').write_text(head + '\n' + body + '\n')
+        h = html_path.read_text()
+        if 'type="text/markdown"' not in h:
+            h = h.replace('</head>', '<link rel="alternate" type="text/markdown" href="index.md">\n</head>', 1)
+            html_path.write_text(h)
 
 
 if __name__ == '__main__':
