@@ -119,10 +119,13 @@ p { margin: 0 0 1em; }
 .proof-item span { font-size: 14.5px; opacity: .8; }
 
 /* ---------- Generic sections ---------- */
-.section { padding: clamp(72px, 10vw, 140px) 0; }
-.section-tight { padding: clamp(56px, 7vw, 96px) 0; }
+.section { padding: clamp(56px, 7vw, 100px) 0; }
+.section-tight { padding: clamp(44px, 5vw, 72px) 0; }
 .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
 .section-head p { margin: 0; }
+/* Two sections on the same background back to back: drop the doubled gap */
+:is(.section,.section-tight):not([class*="bg-"]) + :is(.section,.section-tight):not([class*="bg-"]),
+:is(.section,.section-tight).bg-white + :is(.section,.section-tight).bg-white { padding-top: 0; }
 .bg-white { background: var(--white); }
 .bg-sand { background: var(--cream-2); }
 .bg-dark { background: var(--black); color: var(--cream); }
@@ -401,6 +404,7 @@ p { margin: 0 0 1em; }
   .hero-place { top: calc(var(--header-h) + 22px); font-size: 10px; letter-spacing: .16em; padding: 0 12px; white-space: nowrap; }
   .hero-place span { margin: 0 .3em; }
   .split, .section-head, .suite-layout { grid-template-columns: 1fr; }
+  .section-head { gap: 16px; margin-bottom: 32px; }
   .split.rev > :first-child { order: 0; }
   .book-card { position: static; }
   .proof-row { grid-template-columns: repeat(2, 1fr); }
