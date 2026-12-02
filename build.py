@@ -136,7 +136,7 @@ SUITES = {
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
         gallery=['054', '062', '068', '073', '053', '143', '063', '066', '071', '074', '065', '140'],
-        note='Priced for two guests. A third guest can stay on a deluxe inflatable queen bed for $75 per night plus tax.',
+        note='Priced for two guests. A third guest can stay on a deluxe inflatable queen bed for $50 per night plus tax.',
     ),
     'loft-suite': dict(
         name='Loft Suite', h1='Loft Suite', kind='1 bedroom', beds='Queen bed', sleeps='Sleeps 2', sqft=350,
@@ -170,7 +170,7 @@ SUITES = {
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
         gallery=['040', '036', '037', '042', '046', '034', '048', '043', '173', 'q1174', 'q1139'],
-        note='Priced for two guests and sleeps up to four. Each guest beyond two is $75 per night plus tax.',
+        note='Priced for two guests and sleeps up to four. Each guest beyond two is $50 per night plus tax.',
     ),
     'corner-suite': dict(
         name='Corner Suite', h1='Two-Bedroom Corner Suites', kind='2 bedrooms, 2 baths', beds='Queen or king beds', sleeps='Sleeps up to 4', sqft=500,
@@ -190,7 +190,7 @@ SUITES = {
               'Kitchenette: small fridge, stove, toaster, blender and coffee maker', 'Individually controlled A/C', 'Local organic bath products', 'In-room safe',
               'Internet with three providers', 'Six-stage water filtration', 'Whole-hotel generator'],
         gallery=['027', '011', '024', '014', '017', '022', '009', '006', '012', '008', '005', '025'],
-        note='Priced for two guests and sleeps up to four. Each guest beyond two is $75 per night plus tax.',
+        note='Priced for two guests and sleeps up to four. Each guest beyond two is $50 per night plus tax.',
     ),
 }
 SUITE_ORDER = ['king-suite', 'loft-suite', 'queen-suites', 'corner-suite']
@@ -243,7 +243,7 @@ def faq_data(pg):
         ]),
         ('The suites', [
             ('Do the suites have kitchens?', 'Every suite has a living room and a fully equipped kitchenette with a small refrigerator, stove, toaster, blender and coffee maker.'),
-            ('How many guests can stay in each suite?', f'One-bedroom suites are designed for two guests. The <a href="{L("king-suite")}">King Suite</a> can take a third guest on a deluxe inflatable queen bed for $75 per night plus tax. Two-bedroom suites (<a href="{L("queen-suites")}">Queen</a> and <a href="{L("corner-suite")}">Corner</a>) sleep up to four; each guest beyond two is $75 per night plus tax.'),
+            ('How many guests can stay in each suite?', f'One-bedroom suites are designed for two guests. The <a href="{L("king-suite")}">King Suite</a> can take a third guest on a deluxe inflatable queen bed for $50 per night plus tax. Two-bedroom suites (<a href="{L("queen-suites")}">Queen</a> and <a href="{L("corner-suite")}">Corner</a>) sleep up to four; each guest beyond two is $50 per night plus tax.'),
             ('Do the rooms have air-conditioning?', 'Yes. Every suite has its own individually controlled, energy-efficient A/C unit.'),
             ('Is the Wi-Fi reliable enough to work?', 'Yes. We run internet from three providers, so if one goes down we switch to another, and a whole-hotel generator keeps the lights and the Wi-Fi on during outages.'),
             ('Can I drink the water?', 'Our water runs through a six-stage filtration system.'),
@@ -1147,7 +1147,7 @@ def policies():
     <h2>Children</h2>
     <p>Domo Hotel is a small boutique hotel designed for an adult experience. While the hotel is kid-friendly, it may not provide the range of amenities or activities typically found at family hotels. We recommend Domo for families who prefer a relaxed setting focused on beach and nature experiences.</p>
     <h2>Room occupancy and additional guests</h2>
-    <p>Our one-bedroom units are designed for 2 guests. The King Suite can accommodate a third guest on a deluxe inflatable queen bed for $75 per night plus taxes; the Loft Suite sleeps 2. The Loft Suite is not recommended for children under the age of 5. Our two-bedroom units have a maximum occupancy of 4 guests; each guest beyond the first two is $75 per night plus taxes.</p>
+    <p>Our one-bedroom units are designed for 2 guests. The King Suite can accommodate a third guest on a deluxe inflatable queen bed for $50 per night plus taxes; the Loft Suite sleeps 2. The Loft Suite is not recommended for children under the age of 5. Our two-bedroom units have a maximum occupancy of 4 guests; each guest beyond the first two is $50 per night plus taxes.</p>
     <h2>Pets and service animals</h2>
     <p>No pets, including service animals, are permitted on Domo property.</p>
     <h2>Non-smoking hotel</h2>
@@ -1332,7 +1332,7 @@ Domo Hotel Boutique is a 13-suite boutique hotel in Nosara, Guanacaste, Costa Ri
 - Surfers: about a five-minute walk to Playa Pelada and about six minutes by car to Playa Guiones; the concierge books surf lessons and boards.
 - Friends and small families: the two-bedroom Queen and Corner suites sleep up to four, each with a living room and kitchenette.
 - Longer stays: every suite has a kitchenette and a living room; the King Suite has a built-in desk.
-- Extra guests: the King Suite takes a third guest on a deluxe inflatable queen bed; Queen and Corner suites sleep up to four. Each guest beyond two is $75 per night plus tax. The Loft Suite sleeps two.
+- Extra guests: the King Suite takes a third guest on a deluxe inflatable queen bed; Queen and Corner suites sleep up to four. Each guest beyond two is $50 per night plus tax. The Loft Suite sleeps two.
 
 ## Plain-text pages
 Every page is also available as Markdown: add index.md to its URL (for example {SITE}/king-suite/index.md).
