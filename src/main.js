@@ -225,7 +225,10 @@ const Cal = (() => {
     if (ev.target.closest('.cal-done')) return close(true);
     if (ev.target.closest('.cal-x')) return close(false);
   });
-  el.addEventListener('mouseover', (ev) => {
+  // Preview the stay only for a real mouse. On a phone, a tap also fires a hover event first; if
+  // the hover redraws the calendar, iOS drops the tap, so the check-out date never got set.
+  el.addEventListener('pointerover', (ev) => {
+    if (ev.pointerType !== 'mouse') return;
     const day = ev.target.closest('.cal-day');
     if (phase !== 'end' || !day || day.disabled || ctx.e.value) return;
     if (day.dataset.d !== hover) { hover = day.dataset.d; render(); }
