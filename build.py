@@ -984,7 +984,7 @@ def suite_page(k):
     L = pg.link
     others = [o for o in SUITE_ORDER if o != k]
     x = SUITE_EXTRA[k]
-    gal = ''.join(f'<button type="button" data-full="{pg.full(n)}">{pg.pic(n, x["alts"].get(n, f"{s["h1"]} at Domo Hotel Boutique, photo {i + 1}"), "(max-width: 1060px) 50vw, 25vw")}</button>' for i, n in enumerate(s['gallery']))
+    gal = ''.join(f'<button type="button" data-full="{pg.full(n)}">{pg.pic(n, x["alts"].get(n, s["h1"] + " at Domo Hotel Boutique, photo " + str(i + 1)), "(max-width: 1060px) 50vw, 25vw")}</button>' for i, n in enumerate(s['gallery']))
     where = f'<p>The {s["name"]} is one of thirteen suites at Domo Hotel Boutique, a <a href="{L("")}">boutique hotel in Nosara</a>, Costa Rica. {NEAR} {x["who"]}</p>'
     suite_faq_ld = faq_ld([('', x['faqs'])]); suite_faq_ld['@id'] = f'{SITE}/{k}/#faq'
     variants = ''
