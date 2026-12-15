@@ -32,9 +32,22 @@ EMAIL = 'reservations@domonosara.com'
 IG = 'https://www.instagram.com/domo.nosara/'
 GOOGLE_REVIEWS = 'https://maps.google.com/?cid=7391384416538039264'
 GOOGLE_WRITE = GOOGLE_REVIEWS
-REVIEW_COUNT = 105          # exact count (used for structured data)
-REVIEWS = '100+'            # what the site says
-TRIP_SCORE, TRIP_COUNT = '4.9', 91
+# ---- Review summary: update these numbers as reviews come in ---------------
+# One row per platform: (name, score, out of, number of reviews, link or '').
+# The total and the overall rating are worked out from these rows.
+REVIEW_PLATFORMS = [
+    ('Google',      5.0,  5,  105, GOOGLE_REVIEWS),
+    ('Tripadvisor', 4.9,  5,   92, ''),
+    ('Airbnb',      4.96, 5,   84, ''),
+    ('Booking.com', 9.7,  10,  61, ''),
+    ('Expedia',     10.0, 10,  53, ''),
+]
+REVIEW_TOTAL = sum(r[3] for r in REVIEW_PLATFORMS)
+# Weighted by number of reviews, every score put on a 5-point scale
+REVIEW_AVG = f"{sum(r[1] / r[2] * 5 * r[3] for r in REVIEW_PLATFORMS) / REVIEW_TOTAL:.2f}"
+REVIEW_COUNT = REVIEW_PLATFORMS[0][3]   # exact Google count (used for structured data)
+REVIEWS = '100+'            # what the site says about Google
+TRIP_SCORE, TRIP_COUNT = f'{REVIEW_PLATFORMS[1][1]:g}', REVIEW_PLATFORMS[1][3]
 GEO = (9.9574058, -85.6717369)
 import hashlib as _h, pathlib as _pl
 # Changes whenever styles or script change, so browsers fetch the new file at once
@@ -532,6 +545,21 @@ def quotes_html(n=3, full=False, feature=False):
     return '\n'.join(out)
 
 
+def review_summary():
+    """Overall rating plus one row per platform (numbers come from REVIEW_PLATFORMS)."""
+    def fmt(score, scale):
+        t = f'{score:g}'
+        return t + '.0' if scale == 5 and '.' not in t else t
+    rows = []
+    for name, score, scale, count, link in REVIEW_PLATFORMS:
+        label = f'<a href="{link}" rel="noopener">{name}</a>' if link else name
+        rows.append(f'<li><span class="rsum-name">{label}</span><span class="rsum-score"><strong>{fmt(score, scale)}</strong>/{scale}</span><span class="rsum-count">{count} reviews</span></li>')
+    return f'''<div class="rsum">
+        <div class="rsum-total"><span class="big">{REVIEW_AVG}</span><span class="rsum-meta">{STARS}<strong>out of 5 from {REVIEW_TOTAL} guest reviews</strong><span>Across Google, Tripadvisor, Airbnb, Booking.com and Expedia</span></span></div>
+        <ul class="rsum-list" aria-label="Ratings by platform">{''.join(rows)}</ul>
+      </div>'''
+
+
 def suite_card(pg, k, sizes='(max-width: 680px) 100vw, 50vw'):
     s = SUITES[k]
     return f'''<a class="suite-card" href="{pg.link(k)}">
@@ -846,7 +874,7 @@ def home_v3():
 
   <section class="section bg-dark" id="reviews">
     <div class="wrap">
-      <div class="glance-score"><span class="big">5.0</span><span class="glance-meta">{STARS}<strong>{REVIEWS} Google reviews</strong><span>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT} reviews)</span></span></div>
+      {review_summary()}
       <div class="glance-quotes">{quotes}</div>
       <p class="glance-links"><a class="btn btn-light" href="{L('reviews')}">Guest stories</a><a class="btn btn-line" href="{GOOGLE_REVIEWS}" rel="noopener" style="color:var(--cream)">Read them on Google</a></p>
     </div>
@@ -1146,8 +1174,8 @@ def reviews():
       <div class="reviews-head">
         <div><h1>5.0 ★ on Google.<br>{REVIEWS} reviews.</h1>
         <p class="lede" style="max-width:680px">Honeymoons, family trips, surf weeks and quiet escapes. We read every review, and the same thing comes up again and again: not the pool or the arches, but the people who looked after our guests. A 5.0 rating across more than a hundred Google reviews isn’t luck. It’s a team that cares how every guest feels.</p></div>
-        <div class="score"><span class="big">5.0</span><span>{STARS}<span style="display:block">{REVIEWS} reviews on Google<br>{TRIP_SCORE} on Tripadvisor ({TRIP_COUNT})</span></span></div>
       </div>
+      {review_summary()}
       <div class="quotes stories">{quotes_html(len(QUOTES), full=True)}</div>
       <p style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-light" href="{GOOGLE_REVIEWS}" rel="noopener">Read them all on Google</a>
