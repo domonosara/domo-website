@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cloudflare Pages build. Production branch (main) builds the real site;
+# Cloudflare build (Workers Builds or Pages). Production branch (main) builds the real site;
 # every other branch builds the private staging version (access code, no tracking, not indexed).
 set -euo pipefail
 python3 -m pip install -q -r requirements.txt || python3 -m pip install -q --user --break-system-packages -r requirements.txt
