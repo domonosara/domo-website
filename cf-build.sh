@@ -3,7 +3,8 @@
 # every other branch builds the private staging version (access code, no tracking, not indexed).
 set -euo pipefail
 pip install -q -r requirements.txt
-if [ "${CF_PAGES_BRANCH:-main}" = "main" ]; then
+BRANCH="${WORKERS_CI_BRANCH:-${CF_PAGES_BRANCH:-main}}"
+if [ "$BRANCH" = "main" ]; then
   python3 build.py --v3
 else
   python3 build.py --staging --v3
