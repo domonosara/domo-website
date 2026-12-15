@@ -363,6 +363,8 @@ p { margin: 0 0 1em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
+.site-footer .ico-link { display: inline-flex; align-items: center; gap: 9px; vertical-align: top; }
+.site-footer .ico-link svg { width: 16px; height: 16px; flex: none; opacity: .85; }
 .footer-news { border-top: 1px solid rgba(249,239,225,.15); margin-top: 56px; padding-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
 .footer-news p { margin: 0; }
 .fine { margin-top: 40px; font-size: 13.5px; opacity: .6; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }

@@ -113,6 +113,8 @@ I_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curre
 I_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 I_IG = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
 I_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+I_CAL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'
+I_CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4z"/></svg>'
 I_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 STARS = '<span class="stars" aria-hidden="true">★★★★★</span>'
 
@@ -470,11 +472,12 @@ def footer(pg):
         <li><a href="{pg.link('policies')}">Policies</a></li>
       </ul></div>
       <div><h3>Talk to us</h3><ul>
-        <li><a href="{WA}">WhatsApp {WA_DISPLAY}</a></li>
-        <li><a href="tel:{US_TEL}">US {US_DISPLAY}</a></li>
-        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-        <li><a href="{IG}">Instagram @domo.nosara</a></li>
-        <li><a href="{pg.link('contact')}">Contact page</a></li>
+        <li><a class="ico-link" href="{TR}" data-book="footer">{I_CAL}Book a suite</a></li>
+        <li><a class="ico-link" href="{WA}">{I_WA}WhatsApp {WA_DISPLAY}</a></li>
+        <li><a class="ico-link" href="tel:{US_TEL}">{I_PHONE}US {US_DISPLAY}</a></li>
+        <li><a class="ico-link" href="mailto:{EMAIL}">{I_MAIL}{EMAIL}</a></li>
+        <li><a class="ico-link" href="{IG}">{I_IG}Instagram @domo.nosara</a></li>
+        <li><a class="ico-link" href="{pg.link('contact')}">{I_CHAT}Contact page</a></li>
       </ul></div>
     </div>
     <div class="footer-news" data-newsletter-wrap>
