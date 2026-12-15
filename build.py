@@ -195,6 +195,92 @@ SUITES = {
 }
 SUITE_ORDER = ['king-suite', 'loft-suite', 'queen-suites', 'corner-suite']
 
+# ---- Suite-page extras: who it suits, FAQs and photo descriptions ----------
+NEAR = 'The beach is about a five-minute walk down our road and Playa Guiones is about six minutes by car.'
+SUITE_EXTRA = {
+    'king-suite': dict(
+        who='Who it suits: couples who want room to spread out, solo travellers, and anyone working remotely, thanks to the built-in desk and internet from three providers.',
+        faqs=[
+            ('Can three people stay in the King Suite?', 'Yes. A third guest sleeps on a deluxe inflatable queen bed for $50 per night plus tax. The suite is priced for two.'),
+            ('Is the King Suite good for working remotely?', 'Yes. The bedroom has a built-in desk, the hotel runs internet from three providers, and a whole-hotel generator keeps the Wi-Fi on during outages.'),
+            ('Does the King Suite have a kitchen?', 'It has a fully equipped kitchenette with a small fridge, stove, toaster, blender and coffee maker, plus a living room with an L-shaped sofa.'),
+            ('How far is the King Suite from the beach?', 'Domo is about a five-minute walk from the beach and about six minutes by car from Playa Guiones. Our concierge arranges surf lessons, boards and rides.'),
+        ],
+        alts={'054': 'King Suite bedroom looking through an arch to the living room with an L-shaped sofa and Moroccan lanterns',
+              '062': 'King Suite kitchenette with striped stools, open shelves and an arched black door',
+              '068': 'King bed with a rust throw beside tall black-framed windows',
+              '073': 'King Suite living room with an L-shaped sofa, wooden coffee table and arched windows',
+              '053': 'Arched wooden wardrobe and built-in desk beside a window onto the treetops',
+              '143': 'Guest asleep in the king bed under white linens, checkerboard headboard behind',
+              '063': 'Moroccan lanterns hanging over the king bed and patterned cushions',
+              '066': 'Lanterns glowing in the King Suite with the living room beyond',
+              '071': 'King Suite bathroom vanity with stone basin and black-and-white checkerboard tile',
+              '074': 'Striped towels hanging on a terracotta wall',
+              '065': 'Glass bedside table against black-and-white tile',
+              '140': 'Guest sitting on the floor of the King Suite beside a surfboard, seen through an arch'},
+    ),
+    'loft-suite': dict(
+        who='Who it suits: couples, honeymooners and anyone who wants the most unusual room in the house. Because of the open staircase, it isn’t recommended for children under five.',
+        faqs=[
+            ('How many people does the Loft Suite sleep?', 'Two, in a queen bed in the loft above the living room.'),
+            ('What makes the Loft Suite different?', 'It sits inside the dome that gave Domo its name, behind an antique Balinese door, with a floating hardwood staircase up to the bedroom and a round window in the bathroom.'),
+            ('Is the Loft Suite suitable for children?', 'Children are welcome at Domo, but the Loft’s open staircase means it isn’t recommended for children under five. The two-bedroom Queen and Corner suites suit families better.'),
+            ('How far is the Loft Suite from the beach?', 'Domo is about a five-minute walk from the beach and about six minutes by car from Playa Guiones.'),
+        ],
+        alts={'111': 'Carved teal Balinese door opening onto the Loft Suite living room and floating wooden stairs',
+              '107': 'Arched mirrors and a black fringe hanging beside the Loft Suite staircase',
+              '109': 'Floating live-edge hardwood stairs climbing to the loft',
+              '181': 'Queen bed in the loft under a half-moon window and two Moroccan lanterns',
+              '110': 'Queen bed with textured cushions and a lantern in the loft',
+              '180': 'Loft Suite kitchenette with stone backsplash, cooktop, sink and open shelves',
+              '137': 'Guest opening the carved teal door of the Loft Suite',
+              '174': 'Walk-in shower in the Loft Suite with a large round window',
+              '179': 'Loft Suite bathroom with a round window onto the trees',
+              '177': 'Sculptural mirrors and brass sconces over the Loft Suite basin'},
+    ),
+    'queen-suites': dict(
+        who='Who it suits: families, two couples or friends travelling together who want two bedrooms, a shared living room and outdoor space a few steps from the pool.',
+        faqs=[
+            ('How many guests can stay in a Queen Suite?', 'Up to four. The rate covers two guests, and each guest beyond two is $50 per night plus tax.'),
+            ('Are the Queen Suites good for families?', 'Yes. Two queen bedrooms, a living room, a kitchenette and a private patio on the garden level make them an easy fit for families. Domo has no kids’ club, so it suits families who want beach and nature days.'),
+            ('Do the Queen Suites have outdoor space?', 'Each has a private outdoor patio on the ground floor, a few steps from the garden and the saltwater pool.'),
+            ('How far are the Queen Suites from the beach?', 'Domo is about a five-minute walk from the beach and about six minutes by car from Playa Guiones.'),
+        ],
+        alts={'040': 'Queen Suite living room with a grey sofa, arched window and built-in niches',
+              '036': 'Queen bedroom with a rust throw beside black-framed windows onto the garden',
+              '037': 'Queen bed by floor-to-ceiling windows and a lantern',
+              '042': 'Queen Suite living room under a pierced-brass lantern and ceiling fan',
+              '046': 'Lantern glowing above a queen bed with an embroidered cushion',
+              '034': 'Queen Suite kitchenette with a round table and striped stools',
+              '048': 'Sofa and clay vase beneath an arched window in a Queen Suite',
+              '043': 'Tropical flowers in a white vase on the Queen Suite sofa',
+              '173': 'Black-tiled shower under an arched window in a Queen Suite bathroom',
+              'q1174': 'Glossy black tile and arched window in the Queen Suite shower',
+              'q1139': 'Domo bath products in a black-tiled shower niche'},
+    ),
+    'corner-suite': dict(
+        who='Who it suits: two couples, or parents and older children, who each want their own bathroom. Choose the ground-floor suite for a patio or the second floor for the view.',
+        faqs=[
+            ('What is the difference between the Corner Suite with Patio and with View?', 'The Patio suite is on the ground floor with a private outdoor area and two queen beds. The View suite is on the second floor with high ceilings, treetop views and two king beds.'),
+            ('Does each bedroom have its own bathroom?', 'Yes. Both bedrooms in a Corner Suite have an en-suite bathroom.'),
+            ('How many guests can stay in a Corner Suite?', 'Up to four. The rate covers two guests, and each guest beyond two is $50 per night plus tax.'),
+            ('How far are the Corner Suites from the beach?', 'Domo is about a five-minute walk from the beach and about six minutes by car from Playa Guiones.'),
+        ],
+        alts={'027': 'Corner Suite living room with an L-shaped sofa and kitchenette under a Moroccan lantern',
+              '011': 'L-shaped sofa and plant on a wooden stool in the Corner Suite',
+              '024': 'Breakfast bar with two stools by the Corner Suite’s arched door',
+              '014': 'View through an arched doorway into the Corner Suite kitchenette',
+              '017': 'Corner Suite kitchenette with bar stools and checkered tile backsplash',
+              '022': 'Kitchenette with cooktop, sink and open shelves',
+              '009': 'Corner Suite bedroom with a window onto the garden',
+              '006': 'Bed under a tiled arch between two lanterns',
+              '012': 'En-suite bathroom with pink tile, stone basin and round window',
+              '008': 'Pink-tiled shower with a round window',
+              '005': 'Second en-suite bathroom with stone basin and cane door',
+              '025': 'Hand-cut stone basin on a wooden vanity'},
+    ),
+}
+
 # ---- Hospitality: ONLY list services that are running on launch day. --------
 HOSPITALITY = [
     ('Before you land', 'Grocery delivery for your arrival, a private ride to the hotel and your first days planned, all arranged before you get here.'),
@@ -255,7 +341,7 @@ def faq_data(pg):
             ('Is there parking?', 'Parking is complimentary for guests but limited, so please park mindfully and lock your vehicle.'),
         ]),
         ('Getting here & around', [
-            ('Where is Domo Hotel Boutique?', f'In Nosara, on the Pacific coast of Guanacaste, Costa Rica, 400 metres west of the Playa Pelada intersection. The beach at Playa Pelada is about a five-minute walk down our road, with Sunrise Café, a small bodega and a couple of great restaurants along the way. Playa Guiones is about a six-minute drive. <a href="{L("journal/playa-pelada-vs-playa-guiones")}">Pelada or Guiones?</a>'),
+            ('Where is Domo Hotel Boutique?', f'{"Our boutique hotel is" if pg.path == "" else "<a href=" + chr(34) + L("") + chr(34) + ">Our boutique hotel in Nosara</a> is"} in Nosara, on the Pacific coast of Guanacaste, Costa Rica, 400 metres west of the Playa Pelada intersection. The beach at Playa Pelada is about a five-minute walk down our road, with Sunrise Café, a small bodega and a couple of great restaurants along the way. Playa Guiones is about a six-minute drive. <a href="{L("journal/playa-pelada-vs-playa-guiones")}">Pelada or Guiones?</a>'),
             ('What is the closest airport?', f'Liberia International Airport (LIR) is about 2 to 2½ hours away by road. From Liberia or San José you can also take a short domestic flight to Nosara’s airstrip (NOB). <a href="{L("journal/how-to-get-to-nosara")}">Our full guide to getting here</a>.'),
             ('Do I need a car in Nosara?', 'Not necessarily. Nosara’s roads are unpaved and can be tricky. Our team arranges airport transfers, car and quad rentals, and local rides, and the beach and restaurants nearby are walkable from the hotel.'),
             ('What can the concierge arrange?', f'Surf lessons and board rentals, yoga and wellness class schedules, spa, sauna and cold plunge appointments, ziplining, horseback riding and other jungle adventures, fishing and boat trips, sunset catamarans, restaurant reservations and every kind of transport. <a href="{L("discover-nosara")}">See what’s possible</a>.'),
@@ -505,9 +591,9 @@ def home():
 <main id="main">
   <section class="hero">
     {pg.pic('101', 'Domo’s arched poolside cabana with striped cushions, framed by tropical gardens', eager=True)}
-    <p class="hero-place">Domo Hotel Boutique <span>·</span> Nosara <span>·</span> Costa Rica</p>
+    <h1 class="hero-place">Boutique hotel in Nosara <span>·</span> Costa Rica</h1>
     <div class="wrap hero-copy">
-      <h1 class="belief">{TAGLINE_LEAD} {TAGLINE}</h1>
+      <p class="belief">{TAGLINE_LEAD} {TAGLINE}</p>
       <div class="hero-actions">
         <a class="btn btn-blue" href="{TR}" data-book="hero">Check availability</a>
         <a class="hero-proof" href="{L('reviews')}">{STARS} 5.0 from {REVIEWS} Google reviews</a>
@@ -529,7 +615,8 @@ def home():
       <div>
         <p class="eyebrow">Small by design</p>
         <h2>A landmark of Nosara, made new</h2>
-        <p class="lede">Domo gives new life to one of Nosara’s best-known buildings. Grand arches, a white dome and black-and-white tile meet the green of the Nosara jungle, and just thirteen suites share it.</p>
+        <p class="lede">Domo Hotel Boutique is a 13-suite boutique hotel in Nosara, on Costa Rica’s Pacific coast. The beach is about a five-minute walk down our road, Playa Guiones and its surf are about six minutes by car, and the cafés, yoga studios and surf schools that make Nosara special are all close by.</p>
+        <p>Domo gives new life to one of Nosara’s best-known buildings. Grand arches, a white dome and black-and-white tile meet the green of the Nosara jungle, and just thirteen suites share it.</p>
         <p>Every suite is designed from the ground up: Moroccan lanterns, hand-laid tile, local hardwoods and arched windows onto the jungle, with a living room and kitchen through a breezy archway and one or two bedrooms beyond. There is nothing else in Nosara quite like it.</p>
         <p><a class="text-link" href="{L('about-us')}">Our story</a></p>
       </div>
@@ -710,9 +797,9 @@ def home_v3():
 <main id="main">
   <section class="hero">
     {pg.pic('101', 'Domo’s arched poolside cabana with striped cushions, framed by tropical gardens', eager=True)}
-    <p class="hero-place">Domo Hotel Boutique <span>·</span> Nosara <span>·</span> Costa Rica</p>
+    <h1 class="hero-place">Boutique hotel in Nosara <span>·</span> Costa Rica</h1>
     <div class="wrap hero-copy">
-      <h1 class="belief">{TAGLINE_LEAD} {TAGLINE}</h1>
+      <p class="belief">{TAGLINE_LEAD} {TAGLINE}</p>
       <div class="hero-actions">
         <a class="btn btn-blue" href="{TR}" data-book="hero">Check availability</a>
         <a class="hero-proof" href="{L('reviews')}">{STARS} 5.0 from {REVIEWS} Google reviews</a>
@@ -731,7 +818,7 @@ def home_v3():
 
   <section class="section gallery-section" aria-labelledby="gallery-title">
     <div class="wrap gallery-head">
-      <div><h2 id="gallery-title">A landmark of Nosara, made new</h2><p class="lede">Grand arches, a white dome and thirteen suites in the Nosara jungle.</p></div>
+      <div><h2 id="gallery-title">A landmark of Nosara, made new</h2><p class="lede">Domo Hotel Boutique is a 13-suite boutique hotel in Nosara, on Costa Rica’s Pacific coast, in a restored landmark of grand arches and a white dome. The beach is about a five-minute walk down our road, and Playa Guiones and its surf are about six minutes by car.</p></div>
       <div class="gallery-nav"><span class="gallery-count" aria-live="polite"></span><button type="button" class="g-prev" aria-label="Previous photo">‹</button><button type="button" class="g-next" aria-label="Next photo">›</button></div>
     </div>
     <div class="v3-gallery" tabindex="0" aria-label="Photos of Domo, scroll sideways">{slides}</div>
@@ -821,12 +908,16 @@ def stay():
 <body{BODY_ATTR}>
 {header(pg, 'stay')}
 <main id="main">
-  {page_hero(pg, '069', 'King Suite bedroom with Moroccan lanterns and arched windows', 'The suites', 'Thirteen suites, four ways to stay. Every one with a living room, a kitchenette and the quiet you came for.', [('Home', ''), ('Suites', 'stay')])}
+  {page_hero(pg, '069', 'King Suite bedroom with Moroccan lanterns and arched windows', 'Boutique suites in Nosara', 'Thirteen suites, four ways to stay. Every one with a living room, a kitchenette and the quiet you came for.', [('Home', ''), ('Suites', 'stay')])}
   <section class="section">
     <div class="wrap">
       <div class="section-head">
         <h2>Stay at Domo</h2>
-        <p class="lede">Mediterranean architecture, black-and-white detail and the green of the jungle, a short walk from the beach and restaurants of Nosara.</p>
+        <div>
+          <p class="lede">Mediterranean architecture, black-and-white detail and the green of the jungle, a short walk from the beach and restaurants of Nosara.</p>
+          <p style="margin-top:18px"><a href="{L('')}">Domo Hotel Boutique</a> has thirteen suites in four styles, all in one restored landmark in Nosara, Costa Rica. Choose a one-bedroom <a href="{L('king-suite')}">King Suite</a> with a desk and an L-shaped sofa, the <a href="{L('loft-suite')}">Loft Suite</a> tucked inside the dome, or a two-bedroom <a href="{L('queen-suites')}">Queen</a> or <a href="{L('corner-suite')}">Corner Suite</a> that sleeps four.</p>
+          <p style="margin-top:14px">Every suite has a living room and a kitchenette, so slow breakfasts and dinners in are easy, and every stay comes with a guest experience manager and a concierge who plans surf lessons, yoga, tables and transfers. The beach is about a five-minute walk away, and Playa Guiones about six minutes by car.</p>
+        </div>
       </div>
       <div class="suite-grid">{''.join(suite_card(pg, k) for k in SUITE_ORDER)}</div>
     </div>
@@ -864,11 +955,14 @@ def suite_page(k):
     pg = Page(k)
     L = pg.link
     others = [o for o in SUITE_ORDER if o != k]
-    gal = ''.join(f'<button type="button" data-full="{pg.full(n)}">{pg.pic(n, f"{s["h1"]} at Domo Hotel Boutique, photo {i + 1}", "(max-width: 1060px) 50vw, 25vw")}</button>' for i, n in enumerate(s['gallery']))
+    x = SUITE_EXTRA[k]
+    gal = ''.join(f'<button type="button" data-full="{pg.full(n)}">{pg.pic(n, x["alts"].get(n, f"{s["h1"]} at Domo Hotel Boutique, photo {i + 1}"), "(max-width: 1060px) 50vw, 25vw")}</button>' for i, n in enumerate(s['gallery']))
+    where = f'<p>The {s["name"]} is one of thirteen suites at Domo Hotel Boutique, a <a href="{L("")}">boutique hotel in Nosara</a>, Costa Rica. {NEAR} {x["who"]}</p>'
+    suite_faq_ld = faq_ld([('', x['faqs'])]); suite_faq_ld['@id'] = f'{SITE}/{k}/#faq'
     variants = ''
     if s.get('variants'):
         variants = ''.join(f'<div class="variant"><h3>{t}</h3><p style="margin:0">{d}</p></div>' for t, d in s['variants'])
-    body = ''.join(f'<p>{b}</p>' for b in s['body'])
+    body = ''.join(f'<p>{b}</p>' for b in s['body']) + where
     amen = ''.join(f'<li>{a}</li>' for a in s['amen'])
     room_ld = {'@type': 'Suite', '@id': f'{SITE}/{k}/#suite', 'name': f'{s["h1"]} at Domo Hotel Boutique', 'description': s['desc'],
                'url': f'{SITE}/{k}/', 'image': [f'{SITE}/assets/img/{n}-1600.jpg' for n in s['gallery'][:4]],
@@ -878,7 +972,7 @@ def suite_page(k):
                'occupancy': {'@type': 'QuantitativeValue', 'maxValue': s['occ']},
                'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': a, 'value': True} for a in s['amen'][1:]],
                'containedInPlace': {'@id': f'{SITE}/#hotel'}}
-    ld = [hotel_ld(pg), room_ld, breadcrumbs_ld([('Home', ''), ('Suites', 'stay'), (s['h1'], k)])]
+    ld = [hotel_ld(pg), room_ld, suite_faq_ld, breadcrumbs_ld([('Home', ''), ('Suites', 'stay'), (s['h1'], k)])]
     out = head(pg, s['title'], s['desc'], og_img=s['hero'], ld=ld)
     out += f'''
 <body data-suite="{k}"{BODY_ATTR}>
@@ -926,6 +1020,13 @@ def suite_page(k):
     </div>
   </section>
   <section class="section-tight">
+    <div class="narrow">
+      <h2>{s['name']} questions</h2>
+      <div class="faq-list">{faq_html(x['faqs'])}</div>
+      <p class="muted" style="margin-top:18px">More answers on our <a href="{L('faq')}">FAQ page</a>.</p>
+    </div>
+  </section>
+  <section class="section-tight">
     <div class="wrap">
       <h2>Other suites</h2>
       <div class="others">{''.join(suite_card(pg, o, '(max-width: 1060px) 100vw, 33vw') for o in others)}</div>
@@ -935,6 +1036,36 @@ def suite_page(k):
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer"><div class="lb-inner"><img alt=""><button class="lb-btn lb-close" type="button" aria-label="Close">×</button><button class="lb-btn lb-prev" type="button" aria-label="Previous photo">‹</button><button class="lb-btn lb-next" type="button" aria-label="Next photo">›</button><p class="lb-count"></p></div></dialog>'''
     out += footer(pg)
     pages[k] = out
+
+
+# ---- Discover Nosara: places near Domo. Times are approximate, from Domo's door. ----
+NEARBY = [
+    ('Eat and drink', [
+        ('Sunrise Coffee', '30-second walk', 'Breakfast, brunch and serious coffee, right beside the hotel.'),
+        ('Pulpo', '1 min walk', 'Asian fusion with a cult following: crispy-rice tuna tartare, wings and tropical cocktails. Dinner, Tuesday to Saturday.'),
+        ('El Chivo Cantina', '1 min walk', 'Tacos, margaritas and live music on Taco Tuesdays and Fridays. Happy hour daily from 4 to 6.'),
+        ('La Bodega', '1 min walk', 'A well-stocked little grocery and deli: bread, sandwiches, coffee, beer and wine.'),
+        ('Olga’s Beach Bar', '5 min walk', 'Great local bar right on the beach: super cold beers and bar food.'),
+        ('Restaurante La Luna', '6 min walk', 'Mediterranean plates on the rocks above the beach. Book ahead for sunset.'),
+        ('Rosi’s', '3 min by car', 'A local favourite for Costa Rican breakfasts and lunches.'),
+    ]),
+    ('Surf', [
+        ('Playa Pelada, our beach', '5 min walk', 'Two waves: a right point break directly in front as you walk down our road, and a long left at the south end. Tide pools at low tide, and Nosara’s favourite sunset.'),
+        ('Playa Guiones', '6 min by car', 'Nosara’s long, consistent beach break, with waves for every level.'),
+        ('Agua Tibia Surf School', '9 min by car', 'Where we send most of our guests for lessons, from first-timers up. We book it for you.'),
+    ]),
+    ('Yoga and wellness', [
+        ('Bodhi Tree Yoga Resort', '7 min by car', 'Drop-in yoga and pilates classes in open-air shalas.'),
+        ('Aleo Studio', '8 min by car', 'Pilates, barre and strength classes in a studio that looks out on the jungle.'),
+        ('Harmony Healing Center', '7 min by car', 'Yoga classes in an open-air studio in the jungle, plus spa, sauna and cold plunge.'),
+        ('Nosara Blue', '30-second walk', 'Yoga, meditation and sound healing classes, just across the street.'),
+    ]),
+    ('Nature and day trips', [
+        ('Ostional Wildlife Refuge', '15–20 min by car', 'Mass nestings (arribadas) of olive ridley turtles. Visits go with a certified local guide, which we arrange.'),
+        ('Playa Garza', '15 min by car', 'A quiet fishing cove and the starting point for fishing and boat trips.'),
+        ('Nosara airstrip (NOB)', '10 min by car', 'Domestic flights from San José and Liberia. We arrange the ride.'),
+    ]),
+]
 
 
 def discover():
@@ -957,6 +1088,8 @@ def discover():
     ]
     cards = ''.join(f'<article class="exp">{pg.pic(n, t + " in Nosara", "(max-width: 680px) 100vw, 50vw")}<h2>{t}</h2><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul></article>' for n, t, d, li in items)
     txt = ''.join(f'<div><h3>{t}</h3><p>{d}</p></div>' for t, d in text_items)
+    near = ''.join(f'<h3>{g}</h3><div style="overflow-x:auto"><table class="compare"><thead><tr><th>Place</th><th>From Domo</th><th>Why go</th></tr></thead><tbody>' +
+                   ''.join(f'<tr><th scope="row">{n}</th><td>{t}</td><td>{d}</td></tr>' for n, t, d in rows) + '</tbody></table></div>' for g, rows in NEARBY)
     ld = [hotel_ld(pg), breadcrumbs_ld([('Home', ''), ('Discover Nosara', 'discover-nosara')])]
     out = head(pg, 'Things to Do in Nosara: Surf, Wellness & Adventure | Domo Hotel Boutique',
                'Surf lessons, yoga, spa, jungle adventures, fishing, boat trips and the best tables in Nosara, Costa Rica, all arranged by the concierge team at Domo Hotel Boutique.', og_img='164', ld=ld)
@@ -976,6 +1109,13 @@ def discover():
   </section>
   <section class="section-tight bg-white">
     <div class="wrap"><div class="svc">{txt}</div></div>
+  </section>
+  <section class="section-tight" id="nearby">
+    <div class="narrow">
+      <h2>Nosara from our door</h2>
+      <p class="lede">Where we send guests, and how long it takes to get there from Domo, a <a href="{L('')}">Nosara boutique hotel</a> a short walk from the beach. Times are approximate and depend on the road and the season.</p>
+      {near}
+    </div>
   </section>
   <section class="section-tight">
     <div class="wrap">
@@ -1214,7 +1354,7 @@ def pelada_vs_guiones(pg):
 </ul>
 <figure>{pg.pic('155', 'The pool at Domo Hotel Boutique in Playa Pelada', '(max-width: 760px) 100vw, 760px')}<figcaption>Between sessions: the pool at Domo, in Playa Pelada.</figcaption></figure>
 <h2>Staying in Playa Pelada at Domo</h2>
-<p>Domo is a 13-suite boutique hotel 400 metres west of the Playa Pelada intersection: about a five-minute walk to the beach, and about six minutes by car to Guiones. Our concierge books surf lessons and boards at Guiones, shares the yoga schedules and arranges rides, so you can choose your beach every morning. <a href="{L('stay')}">Explore the suites</a> or <a href="{L('discover-nosara')}">see what we can plan</a>.</p>
+<p>Domo is a 13-suite <a href="{L('')}">boutique hotel in Nosara</a>, 400 metres west of the Playa Pelada intersection: about a five-minute walk to the beach, and about six minutes by car to Guiones. Our concierge books surf lessons and boards at Guiones, shares the yoga schedules and arranges rides, so you can choose your beach every morning. <a href="{L('stay')}">Explore the suites</a> or <a href="{L('discover-nosara')}">see what we can plan</a>.</p>
 '''
 
 
@@ -1233,7 +1373,7 @@ def how_to_get(pg):
 <h2>2. Fly into San José (SJO)</h2>
 <p>Juan Santamaría International Airport in San José has the most international routes, but it’s a much longer drive to Nosara. If you land in San José, the simplest option is a domestic flight to Nosara (NOB), or an overnight in the Central Valley before driving on.</p>
 <h2>3. Arriving at Nosara’s airstrip (NOB)</h2>
-<p>The airstrip is a short drive from Domo. Let us know your flight and we’ll arrange a ride to Domo.</p>
+<p>The airstrip is a short drive from <a href="{L('')}">Domo Hotel Boutique</a>. Let us know your flight and we’ll arrange a ride to Domo.</p>
 <h2>Getting around once you’re here</h2>
 <p>Nosara’s roads aren’t easy driving. Many guests skip the car entirely: the beach and restaurants nearby are walkable from Domo, and our team books local rides, quads and car rentals for the days you want to explore.</p>
 <figure>{pg.pic('161', 'Riding to the beach in Nosara with a surfboard', '(max-width: 760px) 100vw, 760px')}<figcaption>The best way to arrive at the beach.</figcaption></figure>
