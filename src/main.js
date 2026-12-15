@@ -19,6 +19,8 @@ const CONFIG = {
 // --------------------------------------------------------------------------
 
 const TR_BASE = `https://secure.thinkreservations.com/${CONFIG.tr}/reservations`;
+// Never name an event parameter source, medium or campaign: GA4 reads them as the
+// session's traffic source and overwrites where the guest really came from.
 const track = (event, data = {}) => {
   (window.dataLayer = window.dataLayer || []).push({ event, ...data });
   if (typeof window.gtag === 'function') window.gtag('event', event, data);
@@ -380,9 +382,9 @@ forms.forEach((form) => {
       return;
     }
     sync();
-    track('search', { check_in: s.value, check_out: e.value, guests: Number(a ? a.value : 2), source: form.dataset.booking });
+    track('search', { check_in: s.value, check_out: e.value, guests: Number(a ? a.value : 2), placement: form.dataset.booking });
     if (CONFIG.bookingApi) { showResults(form.dataset.booking); return; }
-    track('booking_handoff', { source: form.dataset.booking });
+    track('booking_handoff', { placement: form.dataset.booking });
     goToBooking(bookingUrl());
   });
 });
@@ -390,7 +392,7 @@ forms.forEach((form) => {
 // Plain "Check availability" links: carry dates if the guest already picked them.
 document.querySelectorAll('[data-book]').forEach((link) => {
   link.addEventListener('click', (ev) => {
-    track('booking_handoff', { source: link.dataset.book || 'link' });
+    track('booking_handoff', { placement: link.dataset.book || 'link' });
     if (!(current && current.start && current.end)) {
       // No dates yet: open the calendar in the header search rather than an empty booking page.
       const f = document.querySelector('#booking');
@@ -591,13 +593,13 @@ async function showResults(source, notice = '', retried = false) {
     const partial = needed && units.length ? `<p class="results-notice">Some suites need a ${needed}-night minimum for these dates. Add nights to see them.</p>` : '';
     const top = notice ? `<p class="results-notice">${notice}</p>` : '';
     if (here) units.sort((a, b) => ((suiteFor(b.name) || {}).key === here) - ((suiteFor(a.name) || {}).key === here));
-    track('view_live_rates', { results: units.length, source });
+    track('view_live_rates', { results: units.length, placement: source });
     if (!units.length) {
       body.innerHTML = top + `<div class="results-empty"><p class="lede">We’re full for those dates.</p><p>Try moving your dates, or <a href="${document.querySelector('.wa-float')?.href || '#'}">WhatsApp us</a> and we’ll look for options, including the waitlist.</p></div>`;
       return;
     }
     body.innerHTML = top + partial + units.map((u) => renderUnit(u)).join('') + `<p class="results-note">Prices are live from our reservation system and include taxes and fees. Next, you’ll confirm your suite and pay on our secure booking page.</p>`;
-    body.querySelectorAll('[data-reserve]').forEach((a) => a.addEventListener('click', () => track('booking_handoff', { item: a.dataset.reserve, source })));
+    body.querySelectorAll('[data-reserve]').forEach((a) => a.addEventListener('click', () => track('booking_handoff', { item: a.dataset.reserve, placement: source })));
   } catch (err) {
     if (err.status === 400 && err.userMessage) { body.innerHTML = `<p class="results-empty">${err.userMessage}</p>`; return; }
     // Anything else: never strand the guest. Fall back to the full booking engine.
