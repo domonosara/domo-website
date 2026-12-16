@@ -56,13 +56,14 @@ import datetime as _dt
 PROMOS = [
     {
         'id': 'book-early-2027',
-        'name': None,                      # TODO(Brian): promotion name
-        'offer': None,                     # TODO(Brian): e.g. "15% off" / "4th night free"
+        'name': 'Stay 3 nights, save 10%',
+        'offer': '10% off your entire stay when you book 3 or more nights',
         'book_from': '2026-12-09', 'book_to': '2027-04-30',
-        'stays': [('2027-04-12', '2027-09-19')],   # Think also lists Oct 20 – Nov 14, 2026 (past; year to confirm)
+        'stays': [('2027-04-12', '2027-09-19')],
         'min_nights': 3,
         'suites': 'All suites (Loft, King, Two-Bedroom Queen and Two-Bedroom Corner)',
         'code': None,                      # None = applied automatically, no code
+        'fine': 'Valid on reservations made by April 30, 2027 for stays between April 12 and September 19, 2027, with a minimum stay of 3 nights.',
     },
 ]
 
@@ -1373,7 +1374,7 @@ def promotions():
         <li><strong>Promo code</strong> <span>{code}</span></li>
       </ul>
       <p><a class="btn btn-blue" href="{TR}" data-book="promo-{p["id"]}">Check availability</a></p>
-      <p class="promo-fine">Subject to availability. Offer applies to bookings made directly on domonosara.com. See our <a href="{pg.link('policies')}">policies</a> for payment and cancellation terms.</p>
+      <p class="promo-fine">{esc(p["fine"])} Subject to availability. Offer applies to bookings made directly on domonosara.com. See our <a href="{pg.link('policies')}">policies</a> for payment and cancellation terms.</p>
     </article>''')
         if p['name'] and p['offer']:
             offers_ld.append({'@type': 'Offer', '@id': f'{SITE}/promotions/#{p["id"]}', 'name': p['name'], 'description': p['offer'],
