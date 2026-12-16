@@ -67,6 +67,8 @@ PROMOS = [
         # Short lines for the site-wide promo bar and the note beside booking buttons.
         'bar': '<strong>Green Season Promotion:</strong> 10% off stays of 3+ nights, Apr 12 – Sep 19. Book by Apr 30.',
         'note': 'Staying 3 or more nights between April 12 and September 19, 2027? You get 10% off automatically when you book by April 30.',
+        # Corner pop-up card text.
+        'card': '10% off stays of 3 or more nights between April 12 and September 19, 2027. Book by April 30, no code needed.',
     },
 ]
 
@@ -116,6 +118,16 @@ def promo_note(pg, place):
     p = ps[0]
     return (f'<p class="promo-note" data-promo-until="{p["book_to"]}"><span class="promo-tag">Offer</span> {p["note"]} '
             f'<a href="{pg.link("promotions")}" data-promo="note-{place}">Details</a></p>')
+def promo_card(pg):
+    # Small corner card for the first active promo; main.js shows it once per visit after a delay or scroll.
+    ps = [p for p in active_promos() if p.get('card')]
+    if not ps or pg.path == 'promotions':
+        return ''
+    p = ps[0]
+    return (f'<aside class="promo-card" id="promo-card" hidden aria-label="Current offer" data-promo-id="{p["id"]}" data-promo-until="{p["book_to"]}">'
+            f'<button type="button" class="promo-x" aria-label="Close">×</button>'
+            f'<p class="promo-kicker">Current offer</p><p class="promo-title">{p["name"]}</p><p class="promo-text">{p["card"]}</p>'
+            f'<a class="btn btn-blue" href="{pg.link("promotions")}" data-promo="card">See the offer</a></aside>')
 
 
 class Page:
@@ -559,6 +571,7 @@ def footer(pg):
   </div>
 </footer>
 <a class="wa-float" href="{WA}" aria-label="Chat with Domo on WhatsApp">{I_WA}</a>
+{promo_card(pg)}
 {gate_body() if STAGING else ''}
 {results_panel(pg) if V2 else ''}
 <script src="{pg.p}main.js?v={ASSET_V}" defer></script>
