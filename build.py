@@ -64,9 +64,11 @@ PROMOS = [
         'suites': 'All suites (Loft, King, Two-Bedroom Queen and Two-Bedroom Corner)',
         'code': None,                      # None = applied automatically, no code
         'fine': 'Valid on stays of 3 or more nights between April 12 and September 19, 2027, booked by April 30, 2027.',
-        # Short lines for the site-wide promo bar and the note beside booking buttons.
+        # Site-wide top bar.
         'bar': '<strong>Green Season Promotion:</strong> 10% off stays of 3+ nights, Apr 12 – Sep 19. Book by Apr 30.',
-        'note': 'Staying 3 or more nights between April 12 and September 19, 2027? You get 10% off automatically when you book by April 30.',
+        # One line in the date picker and under the suite booking box (main.js swaps in "your dates qualify" when they do).
+        'perk': '10% off',
+        'short': 'Green Season Promotion: 10% off stays of 3+ nights, Apr 12 – Sep 19',
         # Corner pop-up card text.
         'card': '10% off stays of 3 or more nights between April 12 and September 19, 2027. Book by April 30, no code needed.',
     },
@@ -110,14 +112,6 @@ def promo_bar(pg):
             f'<button type="button" class="promo-x" aria-label="Hide this offer">×</button></div>')
 
 
-def promo_note(pg, place):
-    # One line beside a booking button: the current offer, linking to /promotions/.
-    ps = [p for p in active_promos() if p.get('note')]
-    if not ps:
-        return ''
-    p = ps[0]
-    return (f'<p class="promo-note" data-promo-until="{p["book_to"]}"><span class="promo-tag">Offer</span> {p["note"]} '
-            f'<a href="{pg.link("promotions")}" data-promo="note-{place}">Details</a></p>')
 def promo_card(pg):
     # Small corner card for the first active promo; main.js shows it once per visit after a delay or scroll.
     ps = [p for p in active_promos() if p.get('card')]
@@ -128,6 +122,17 @@ def promo_card(pg):
             f'<button type="button" class="promo-x" aria-label="Close">×</button>'
             f'<p class="promo-kicker">Current offer</p><p class="promo-title">{p["name"]}</p><p class="promo-text">{p["card"]}</p>'
             f'<a class="btn btn-blue" href="{pg.link("promotions")}" data-promo="card">See the offer</a></aside>')
+
+
+def promo_data(pg):
+    # The first active promo as JSON for main.js (date picker + suite booking box lines).
+    ps = [p for p in active_promos() if p.get('short')]
+    if not ps:
+        return ''
+    p = ps[0]
+    d = {'id': p['id'], 'name': p['name'], 'perk': p.get('perk', ''), 'until': p['book_to'], 'short': p['short'], 'min': p.get('min_nights') or 1,
+         'stays': [list(w) for w in p['stays']], 'url': pg.link('promotions')}
+    return f'<script type="application/json" id="promo-data">{json.dumps(d)}</script>'
 
 
 class Page:
@@ -572,6 +577,7 @@ def footer(pg):
 </footer>
 <a class="wa-float" href="{WA}" aria-label="Chat with Domo on WhatsApp">{I_WA}</a>
 {promo_card(pg)}
+{promo_data(pg)}
 {gate_body() if STAGING else ''}
 {results_panel(pg) if V2 else ''}
 <script src="{pg.p}main.js?v={ASSET_V}" defer></script>
@@ -826,7 +832,6 @@ def home():
       <h2>Your suite is waiting</h2>
       <p class="lede">Book directly with our team: we’ll start planning your Nosara days the moment you do.</p>
       <p style="margin-top:28px"><a class="btn btn-light" href="{TR}" data-book="footer-cta">Check availability</a></p>
-      {promo_note(pg, 'home')}
     </div>
   </section>
 </main>'''
@@ -973,7 +978,6 @@ def home_v3():
     <div class="wrap">
       <h2>Your suite is waiting</h2>
       <p style="margin-top:28px"><a class="btn btn-light" href="{TR}" data-book="footer-cta">Check availability</a></p>
-      {promo_note(pg, 'home')}
     </div>
   </section>
 </main>'''
@@ -1015,7 +1019,6 @@ def stay():
       </table></div>
       <p class="muted">Every suite: kitchenette (small fridge, stove, toaster, blender, coffee maker), living room, individually controlled A/C, premium linens, local organic bath products, in-room safe, internet from three providers, six-stage water filtration and a whole-hotel generator.</p>
       <p style="margin-top:24px"><a class="btn btn-blue" href="{TR}" data-book="stay-compare">Check availability</a></p>
-      {promo_note(pg, 'stay')}
     </div>
   </section>
   <section class="section">
@@ -1083,7 +1086,7 @@ def suite_page(k):
           <label class="full">Guests<select name="number_of_adults">{''.join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} guest{"s" if n > 1 else ""}</option>' for n in range(1, s['occ'] + 1))}</select></label>
           <button class="btn btn-blue full" type="submit">Check availability</button>
         </form>
-        {promo_note(pg, 'suite')}
+        <p class="book-promo" data-promo-line hidden></p>
         <ul class="assure">
           <li>Rated 5.0 from {REVIEWS} Google reviews</li>
           <li>Your guest experience manager from the moment you book</li>

@@ -36,6 +36,26 @@ const addDays = (s, n) => {
 };
 const today = iso(new Date());
 
+// Current promo (from PROMOS in build.py) for the one-line offer in the date picker and suite booking box.
+const PROMO = (() => {
+  try { const p = JSON.parse(document.getElementById('promo-data')?.textContent || 'null'); return p && today <= p.until ? p : null; } catch { return null; }
+})();
+function promoLine(el, st, en, place) {
+  if (!el) return;
+  if (!PROMO) { el.hidden = true; return; }
+  let text = PROMO.short, ok = false;
+  if (st && en) {
+    const nights = Math.round((Date.parse(en) - Date.parse(st)) / 864e5);
+    // Every night of the stay inside one promo window (last night = day before check-out).
+    const inside = PROMO.stays.some(([a, b]) => st >= a && addDays(en, -1) <= b);
+    if (inside && nights >= PROMO.min) { ok = true; text = `Your dates qualify for the ${PROMO.name}${PROMO.perk ? `: ${PROMO.perk}` : ''}`; }
+    else if (inside) text = `Stay ${PROMO.min}+ nights to get the ${PROMO.name}${PROMO.perk ? ` (${PROMO.perk})` : ''}`;
+  }
+  el.hidden = false;
+  el.classList.toggle('is-ok', ok);
+  el.innerHTML = `<a href="${PROMO.url}" data-promo="${place}${ok ? '-qualifies' : ''}">${ok ? '✓ ' : ''}${text}&nbsp;›</a>`;
+}
+
 // Remember the guest's dates across pages, so every "Check availability" carries them.
 const saved = (() => { try { return JSON.parse(sessionStorage.getItem('domo-dates') || 'null'); } catch { return null; } })();
 const save = (v) => { try { sessionStorage.setItem('domo-dates', JSON.stringify(v)); } catch {} };
@@ -98,7 +118,7 @@ const Cal = (() => {
       <button type="button" class="cal-nav cal-next" aria-label="Next month">›</button>
       <div class="cal-months"></div>
     </div>
-    <div class="cal-foot"><button type="button" class="cal-clear">Clear dates</button><span class="cal-sum"></span><button type="button" class="btn btn-blue cal-done">Done</button></div>`;
+    <div class="cal-foot"><button type="button" class="cal-clear">Clear dates</button><p class="cal-promo" hidden></p><span class="cal-sum"></span><button type="button" class="btn btn-blue cal-done">Done</button></div>`;
   const shade = document.createElement('div');
   shade.className = 'cal-shade';
   shade.hidden = true;
@@ -155,6 +175,7 @@ const Cal = (() => {
       : `Select your check-out date${min > 1 ? ` · ${min}-night minimum over the holidays` : ''}`;
     $('.cal-sum').textContent = st && en ? `${label(st)} – ${label(en)} · ${nightsBetween(st, en)} night${nightsBetween(st, en) > 1 ? 's' : ''}` : st ? `${label(st)} – …` : '';
     $('.cal-clear').hidden = !st;
+    promoLine($('.cal-promo'), st, en, 'calendar');
     if (ctx.single) ctx.btns.start.classList.add('is-active');
     else { ctx.btns.start.classList.toggle('is-active', phase === 'start'); ctx.btns.end.classList.toggle('is-active', phase === 'end'); }
   }
@@ -361,6 +382,7 @@ forms.forEach((form) => {
       const fa = f.querySelector('[name=number_of_adults]');
       if (fa && a) fa.value = a.value;
     });
+    document.querySelectorAll('[data-promo-line]').forEach((el) => promoLine(el, s.value, e.value, 'suite-box'));
   };
   s.addEventListener('change', () => {
     if (!s.value) return;
@@ -430,14 +452,17 @@ promoBar?.querySelector('.promo-x')?.addEventListener('click', () => {
   promoBar.remove();
   promoOffset();
 });
-document.querySelectorAll('[data-promo]').forEach((l) => l.addEventListener('click', () => track('promo_click', { placement: l.dataset.promo })));
+// Delegated: promo links in the date picker and booking box are redrawn as dates change.
+document.addEventListener('click', (ev) => { const l = ev.target.closest('[data-promo]'); if (l) track('promo_click', { placement: l.dataset.promo }); });
+document.querySelectorAll('[data-promo-line]').forEach((el) => promoLine(el, current?.start, current?.end, 'suite-box'));
 // ---- Promo corner card (built from PROMOS in build.py): once per visit, after 15 s or half-way down. ----
 (() => {
   const card = document.getElementById('promo-card');
   if (!card) return;
   if (today > card.dataset.promoUntil) { card.remove(); return; }
   const key = 'domo-promo-card';
-  try { if (sessionStorage.getItem(key)) { card.remove(); return; } } catch {}
+  // Once per visit, and not at all for a guest who already closed the top bar.
+  try { if (sessionStorage.getItem(key) || sessionStorage.getItem('domo-promo-hidden')) { card.remove(); return; } } catch {}
   let shown = false;
   // Never on top of booking: skip while the calendar, results, mobile menu or booking sheet is open.
   const busy = () => document.querySelector('.cal-shade:not([hidden]), dialog[open]') || document.body.classList.contains('booking-open')
@@ -461,7 +486,6 @@ document.querySelectorAll('[data-promo]').forEach((l) => l.addEventListener('cli
   const close = () => { card.classList.remove('in'); setTimeout(() => card.remove(), 250); };
   card.querySelector('.promo-x').addEventListener('click', () => { track('promo_dismiss', { placement: 'card', promo_id: card.dataset.promoId }); close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) close(); });
-  card.querySelector('[data-promo]').addEventListener('click', () => track('promo_click', { placement: 'card' }));
 })();
 
 // ---- Header: solid on scroll (home), mobile menu, mobile booking sheet ----
