@@ -56,14 +56,14 @@ import datetime as _dt
 PROMOS = [
     {
         'id': 'book-early-2027',
-        'name': 'Stay 3 nights, save 10%',
-        'offer': '10% off your entire stay when you book 3 or more nights',
+        'name': 'Green Season Promotion',
+        'offer': '10% off stays of 3 or more nights',
         'book_from': '2026-12-09', 'book_to': '2027-04-30',
         'stays': [('2027-04-12', '2027-09-19')],
         'min_nights': 3,
         'suites': 'All suites (Loft, King, Two-Bedroom Queen and Two-Bedroom Corner)',
         'code': None,                      # None = applied automatically, no code
-        'fine': 'Valid on reservations made by April 30, 2027 for stays between April 12 and September 19, 2027, with a minimum stay of 3 nights.',
+        'fine': 'Valid on stays of 3 or more nights between April 12 and September 19, 2027, booked by April 30, 2027.',
     },
 ]
 
@@ -1368,7 +1368,7 @@ def promotions():
       <p class="promo-offer">{offer}</p>
       <ul class="promo-terms">
         <li><strong>Book by</strong> <span>{_fmt(p["book_to"])}</span></li>
-        <li><strong>Stay</strong> <span>{stays}</span></li>
+        <li><strong>Stay dates</strong> <span>{stays}</span></li>
         <li><strong>Minimum stay</strong> <span>{p["min_nights"]} nights</span></li>
         <li><strong>Suites</strong> <span>{esc(p["suites"])}</span></li>
         <li><strong>Promo code</strong> <span>{code}</span></li>
@@ -1387,7 +1387,7 @@ def promotions():
         ('Do I need a Domo promo code?', 'Not for our current offers. When your dates qualify and you book directly on our website, the promotion is applied automatically. If an offer ever needs a code, we list it on this page.'),
         ('Where can I find Domo Hotel Boutique promotions?', 'Right here. This page lists every current Domo promotion and special offer, and we update it whenever a new one launches. Subscribers to our newsletter, Letters from Nosara, hear about new offers first.'),
         ('Do the promotions apply on Booking.com, Expedia or Airbnb?', 'Our promotions are for bookings made directly with Domo on domonosara.com.'),
-        ('How do I book a promotion?', f'Tap Check availability, choose dates that fit the offer, and the discount shows in your total before you pay. Questions? <a href="{WA}">WhatsApp us</a>, call <a href="tel:{US_TEL}">{US_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
+        ('How do I book a promotion?', f'Tap Check availability and choose stay dates that fit the offer; the discount shows in your total before you pay. Questions? <a href="{WA}">WhatsApp us</a>, call <a href="tel:{US_TEL}">{US_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
     ]
     import re as _re
     faq_schema = {'@type': 'FAQPage', '@id': f'{SITE}/promotions/#faq', 'mainEntity': [
