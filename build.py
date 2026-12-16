@@ -50,6 +50,44 @@ TAGLINE = 'true luxury is not measured by excess, but by the way a place makes y
 
 IMG_DIR = SRC / 'assets' / 'img'
 
+# ---- Promotions (drive /promotions/). Add a dict per offer; expired ones drop off automatically. ----
+# offer=None means "not confirmed yet": the staging preview shows a placeholder and a production build stops.
+import datetime as _dt
+PROMOS = [
+    {
+        'id': 'book-early-2027',
+        'name': None,                      # TODO(Brian): promotion name
+        'offer': None,                     # TODO(Brian): e.g. "15% off" / "4th night free"
+        'book_from': '2026-12-09', 'book_to': '2027-04-30',
+        'stays': [('2027-04-12', '2027-09-19')],   # Think also lists Oct 20 – Nov 14, 2026 (past; year to confirm)
+        'min_nights': 3,
+        'suites': 'All suites (Loft, King, Two-Bedroom Queen and Two-Bedroom Corner)',
+        'code': None,                      # None = applied automatically, no code
+    },
+]
+
+
+def _d(iso):
+    return _dt.date.fromisoformat(iso)
+
+
+def _fmt(iso):
+    d = _d(iso)
+    return f'{d:%b} {d.day}, {d.year}'
+
+
+def active_promos(today=None):
+    today = today or _dt.date.today()
+    out = []
+    for p in PROMOS:
+        if _d(p['book_to']) < today:
+            continue
+        stays = [w for w in p['stays'] if _d(w[1]) >= today]
+        if stays:
+            out.append({**p, 'stays': stays})
+    return out
+
+
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -470,6 +508,7 @@ def footer(pg):
         <li><a href="{pg.link('about-us')}">Our story</a></li>
         <li><a href="{pg.link('journal')}">Journal</a></li>
         <li><a href="{pg.link('faq')}">FAQ</a></li>
+        <li><a href="{pg.link('promotions')}">Promotions</a></li>
         <li><a href="{pg.link('policies')}">Policies</a></li>
       </ul></div>
       <div><h3>Talk to us</h3><ul>
@@ -1309,6 +1348,64 @@ def policies():
     pages['policies'] = out
 
 
+def promotions():
+    pg = Page('promotions')
+    promos = active_promos()
+    if not STAGING and any(p['offer'] is None or p['name'] is None for p in promos):
+        raise SystemExit('promotions: fill in name and offer for every active promo before a production build')
+    pending = '<mark class="pending">[waiting for Brian]</mark>'
+    cards, offers_ld = [], []
+    for p in promos:
+        name = esc(p['name']) if p['name'] else pending
+        offer = esc(p['offer']) if p['offer'] else pending
+        stays = ' and '.join(f'{_fmt(a)} – {_fmt(b)}' for a, b in p['stays'])
+        code = (f'Use code <strong>{esc(p["code"])}</strong> when you book.' if p['code']
+                else 'No promo code needed: the offer is applied automatically when your dates qualify.')
+        cards.append(f'''<article class="promo" id="{p["id"]}">
+      <p class="promo-kicker">Current offer</p>
+      <h2>{name}</h2>
+      <p class="promo-offer">{offer}</p>
+      <ul class="promo-terms">
+        <li><strong>Book by</strong> <span>{_fmt(p["book_to"])}</span></li>
+        <li><strong>Stay</strong> <span>{stays}</span></li>
+        <li><strong>Minimum stay</strong> <span>{p["min_nights"]} nights</span></li>
+        <li><strong>Suites</strong> <span>{esc(p["suites"])}</span></li>
+        <li><strong>Promo code</strong> <span>{code}</span></li>
+      </ul>
+      <p><a class="btn btn-blue" href="{TR}" data-book="promo-{p["id"]}">Check availability</a></p>
+      <p class="promo-fine">Subject to availability. Offer applies to bookings made directly on domonosara.com. See our <a href="{pg.link('policies')}">policies</a> for payment and cancellation terms.</p>
+    </article>''')
+        if p['name'] and p['offer']:
+            offers_ld.append({'@type': 'Offer', '@id': f'{SITE}/promotions/#{p["id"]}', 'name': p['name'], 'description': p['offer'],
+                              'url': f'{SITE}/promotions/#{p["id"]}', 'validFrom': p['book_from'], 'validThrough': p['book_to'],
+                              'eligibleDuration': {'@type': 'QuantitativeValue', 'minValue': p['min_nights'], 'unitCode': 'DAY'},
+                              'offeredBy': {'@id': f'{SITE}/#hotel'}})
+    if not cards:
+        cards.append('<p class="lede">There are no special offers running right now. Join Letters from Nosara at the bottom of this page and we’ll tell you when the next one opens.</p>')
+    faq = [
+        ('Do I need a Domo promo code?', 'Not for our current offers. When your dates qualify and you book directly on our website, the promotion is applied automatically. If an offer ever needs a code, we list it on this page.'),
+        ('Where can I find Domo Hotel Boutique promotions?', 'Right here. This page lists every current Domo promotion and special offer, and we update it whenever a new one launches. Subscribers to our newsletter, Letters from Nosara, hear about new offers first.'),
+        ('Do the promotions apply on Booking.com, Expedia or Airbnb?', 'Our promotions are for bookings made directly with Domo on domonosara.com.'),
+        ('How do I book a promotion?', f'Tap Check availability, choose dates that fit the offer, and the discount shows in your total before you pay. Questions? <a href="{WA}">WhatsApp us</a>, call <a href="tel:{US_TEL}">{US_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
+    ]
+    import re as _re
+    faq_schema = {'@type': 'FAQPage', '@id': f'{SITE}/promotions/#faq', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': _re.sub(r'<[^>]+>', '', a)}} for q, a in faq]}
+    ld = [hotel_ld(pg), faq_schema, breadcrumbs_ld([('Home', ''), ('Promotions', 'promotions')])] + offers_ld
+    out = head(pg, 'Domo Hotel Promotions & Promo Codes | Special Offers in Nosara',
+               'Current Domo Hotel Boutique promotions and special offers in Nosara, Costa Rica. No promo code needed: book direct and qualifying stays get the offer automatically.', og_img='158', ld=ld)
+    out += f'''
+<body{BODY_ATTR}>
+{header(pg)}
+<main id="main">
+  <section class="plain-hero"><div class="narrow"><p class="crumbs"><a href="{pg.link('')}">Home</a> / Promotions</p><h1>Promotions &amp; special offers</h1><p class="lede">Every current Domo Hotel Boutique offer, in one place. No promo code needed: book direct and qualifying stays get the offer automatically.</p></div></section>
+  <section class="section-tight" style="padding-top:0"><div class="narrow">{''.join(cards)}</div></section>
+  <section class="section-tight"><div class="narrow"><h2>Promotions FAQ</h2><div class="faq-list">{faq_html(faq)}</div></div></section>
+</main>'''
+    out += footer(pg)
+    pages['promotions'] = out
+
+
 def article(path, title, desc, h1, sub, hero, hero_alt, body_html, date='2026-11-20'):
     pg = Page(path)
     art = {'@type': 'Article', 'headline': h1, 'description': desc, 'datePublished': date, 'dateModified': date,
@@ -1432,7 +1529,7 @@ def build():
     home(); stay()
     for k in SUITE_ORDER:
         suite_page(k)
-    discover(); reviews(); about(); faq(); contact(); policies(); journal_index()
+    discover(); reviews(); about(); faq(); contact(); policies(); promotions(); journal_index()
     article('journal/playa-pelada-vs-playa-guiones',
             'Playa Pelada vs. Playa Guiones: Which Nosara Beach Is Right for You? | Domo',
             'Playa Guiones is Nosara’s long surf beach; Playa Pelada is the quiet cove with tide pools and the best sunset. A local guide to choosing, from Domo Hotel Boutique in Playa Pelada.',
@@ -1489,6 +1586,7 @@ Every page is also available as Markdown: add index.md to its URL (for example {
 - [Guest reviews]({SITE}/reviews/)
 - [FAQ]({SITE}/faq/)
 - [Policies]({SITE}/policies/)
+- [Promotions and special offers]({SITE}/promotions/)
 - [Playa Pelada vs. Playa Guiones]({SITE}/journal/playa-pelada-vs-playa-guiones/)
 - [How to get to Nosara]({SITE}/journal/how-to-get-to-nosara/)
 '''
