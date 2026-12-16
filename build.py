@@ -64,6 +64,8 @@ PROMOS = [
         'suites': 'All suites (Loft, King, Two-Bedroom Queen and Two-Bedroom Corner)',
         'code': None,                      # None = applied automatically, no code
         'fine': 'Valid on stays of 3 or more nights between April 12 and September 19, 2027, booked by April 30, 2027.',
+        # Corner pop-up card text.
+        'card': '10% off stays of 3 or more nights between April 12 and September 19, 2027. Book by April 30, no code needed.',
     },
 ]
 
@@ -92,6 +94,18 @@ def active_promos(today=None):
 
 def esc(s):
     return html.escape(s, quote=True)
+
+
+def promo_card(pg):
+    # Small corner card for the first active promo; main.js shows it once per visit after a delay or scroll.
+    ps = [p for p in active_promos() if p.get('card')]
+    if not ps or pg.path == 'promotions':
+        return ''
+    p = ps[0]
+    return (f'<aside class="promo-card" id="promo-card" hidden aria-label="Current offer" data-promo-id="{p["id"]}" data-promo-until="{p["book_to"]}">'
+            f'<button type="button" class="promo-x" aria-label="Close">×</button>'
+            f'<p class="promo-kicker">Current offer</p><p class="promo-title">{p["name"]}</p><p class="promo-text">{p["card"]}</p>'
+            f'<a class="btn btn-blue" href="{pg.link("promotions")}" data-promo="card">See the offer</a></aside>')
 
 
 class Page:
@@ -534,6 +548,7 @@ def footer(pg):
   </div>
 </footer>
 <a class="wa-float" href="{WA}" aria-label="Chat with Domo on WhatsApp">{I_WA}</a>
+{promo_card(pg)}
 {gate_body() if STAGING else ''}
 {results_panel(pg) if V2 else ''}
 <script src="{pg.p}main.js?v={ASSET_V}" defer></script>

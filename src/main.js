@@ -410,6 +410,39 @@ document.querySelectorAll('a[href^="https://wa.me"]').forEach((l) => l.addEventL
 document.querySelectorAll('a[href^="tel:"]').forEach((l) => l.addEventListener('click', () => track('contact_phone')));
 document.querySelectorAll('a[href^="mailto:"]').forEach((l) => l.addEventListener('click', () => track('contact_email')));
 
+// ---- Promo corner card (built from PROMOS in build.py): once per visit, after 15 s or half-way down. ----
+(() => {
+  const card = document.getElementById('promo-card');
+  if (!card) return;
+  if (today > card.dataset.promoUntil) { card.remove(); return; }
+  const key = 'domo-promo-card';
+  try { if (sessionStorage.getItem(key)) { card.remove(); return; } } catch {}
+  let shown = false;
+  // Never on top of booking: skip while the calendar, results, mobile menu or booking sheet is open.
+  const busy = () => document.querySelector('.cal-shade:not([hidden]), dialog[open]') || document.body.classList.contains('booking-open')
+    || document.getElementById('header')?.classList.contains('menu-open');
+  const show = () => {
+    if (shown) return;
+    if (busy()) { setTimeout(show, 5000); return; }
+    shown = true;
+    try { sessionStorage.setItem(key, '1'); } catch {}
+    card.hidden = false;
+    requestAnimationFrame(() => card.classList.add('in'));
+    track('promo_view', { placement: 'card', promo_id: card.dataset.promoId });
+    window.removeEventListener('scroll', onScrollCard);
+  };
+  const onScrollCard = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= 0.5) show();
+  };
+  setTimeout(show, 15000);
+  window.addEventListener('scroll', onScrollCard, { passive: true });
+  const close = () => { card.classList.remove('in'); setTimeout(() => card.remove(), 250); };
+  card.querySelector('.promo-x').addEventListener('click', () => { track('promo_dismiss', { placement: 'card', promo_id: card.dataset.promoId }); close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) close(); });
+  card.querySelector('[data-promo]').addEventListener('click', () => track('promo_click', { placement: 'card' }));
+})();
+
 // ---- Header: solid on scroll (home), mobile menu, mobile booking sheet ----
 const header = document.getElementById('header');
 const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
