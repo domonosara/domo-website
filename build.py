@@ -131,7 +131,7 @@ def promo_data(pg):
         return ''
     p = ps[0]
     d = {'id': p['id'], 'name': p['name'], 'perk': p.get('perk', ''), 'until': p['book_to'], 'short': p['short'], 'min': p.get('min_nights') or 1,
-         'stays': [list(w) for w in p['stays']], 'url': pg.link('promotions')}
+         'stays': [list(w) for w in p['stays']], 'url': pg.link('promotions'), 'api': BOOKING_API}
     return f'<script type="application/json" id="promo-data">{json.dumps(d)}</script>'
 
 

@@ -43,17 +43,111 @@ const PROMO = (() => {
 function promoLine(el, st, en, place) {
   if (!el) return;
   if (!PROMO) { el.hidden = true; return; }
-  let text = PROMO.short, ok = false;
+  const box = place === 'suite-box';     // the calendar line is plain text: a link there would leave mid-pick
+  let text = PROMO.short, ok = false, add = 0;
   if (st && en) {
     const nights = Math.round((Date.parse(en) - Date.parse(st)) / 864e5);
     // Every night of the stay inside one promo window (last night = day before check-out).
     const inside = PROMO.stays.some(([a, b]) => st >= a && addDays(en, -1) <= b);
     if (inside && nights >= PROMO.min) { ok = true; text = `Your dates qualify for the ${PROMO.name}${PROMO.perk ? `: ${PROMO.perk}` : ''}`; }
-    else if (inside) text = `Stay ${PROMO.min}+ nights to get the ${PROMO.name}${PROMO.perk ? ` (${PROMO.perk})` : ''}`;
+    else if ((add = promoShort(st, en))) text = promoAddText(add);
   }
+  const key = [st, en, place].join('|');
+  el.dataset.key = key;
   el.hidden = false;
   el.classList.toggle('is-ok', ok);
-  el.innerHTML = `<a href="${PROMO.url}" data-promo="${place}${ok ? '-qualifies' : ''}">${ok ? '✓ ' : ''}${text}&nbsp;›</a>`;
+  const draw = (t) => {
+    if (add && box) el.innerHTML = `<button type="button" class="promo-add" data-promo="suite-box-add">${t}&nbsp;›</button>`;
+    else if (box) el.innerHTML = `<a href="${PROMO.url}" data-promo="${place}${ok ? '-qualifies' : ''}">${ok ? '✓ ' : ''}${t}&nbsp;›</a>`;
+    else el.textContent = (ok ? '✓ ' : '') + t;
+  };
+  draw(text);
+  if (add) promoExtra(st, en, add).then((x) => {
+    if (x && el.dataset.key === key) draw(promoAddText(add, x));
+  });
+  // On the container: draw() replaces the button once the price arrives.
+  el.onclick = !(add && box) ? null : (ev) => {
+    if (!ev.target.closest('.promo-add')) return;
+    setDates(st, addDays(en, add));
+    track('promo_add_night', { placement: place, nights_added: add });
+    document.querySelectorAll('[data-promo-line]').forEach((l) => promoLine(l, st, addDays(en, add), 'suite-box'));
+  };
+}
+// Live price difference (from the domo-booking Worker) between the stay as picked and the stay with the
+// extra night(s), so we can say "only $X more". On a suite page: that suite. Elsewhere: the smallest
+// difference across suites, shown as "from $X". Prices come from Think and already include the promo.
+// Resolves to { x, from } or null; any failure just means no price is shown.
+const promoQuotes = {};
+function promoExtra(st, en, add) {
+  const suite = document.body.dataset.suite || '';
+  const adults = (current && current.adults) || 2;
+  if (!PROMO.api) return Promise.resolve(null);
+  const key = [st, en, add, suite, adults].join('|');
+  if (!(key in promoQuotes)) {
+    const best = async (e) => {
+      const q = new URLSearchParams({ start: st, end: e, adults });
+      const r = await fetch(`${PROMO.api}/availability?${q}`);
+      if (!r.ok) return {};
+      const j = await r.json();
+      const out = {};
+      (j.units || []).forEach((u) => {
+        const k = (suiteFor(u.name) || {}).key || u.name;
+        if (suite && k !== suite) return;
+        u.rates.filter((x) => minNightsNeeded(x) <= j.nights && typeof x.total === 'number')
+          .forEach((x) => { out[k] = Math.min(out[k] ?? Infinity, x.total); });
+      });
+      return out;
+    };
+    promoQuotes[key] = Promise.all([best(en), best(addDays(en, add))]).then(([a, b]) => {
+      const diffs = Object.keys(a).filter((k) => b[k] > a[k]).map((k) => b[k] - a[k]);
+      return diffs.length ? { x: Math.min(...diffs), from: !suite && diffs.length > 1 } : null;
+    }).catch(() => null);
+  }
+  return promoQuotes[key];
+}
+const promoAddText = (add, q) => `Add ${add} more night${add > 1 ? 's' : ''}${q ? ` for ${q.from ? 'as little as' : 'only'} $${Math.round(q.x).toLocaleString('en-US')} more` : ''} and get ${PROMO.perk || 'the ' + PROMO.name} your whole stay`;
+// How many nights short of the promo a stay is (0 = qualifies or not eligible).
+function promoShort(st, en) {
+  if (!PROMO || !st || !en) return 0;
+  const nights = Math.round((Date.parse(en) - Date.parse(st)) / 864e5);
+  if (nights >= PROMO.min) return 0;
+  const add = PROMO.min - nights;
+  return PROMO.stays.some(([a, b]) => st >= a && addDays(addDays(en, add), -1) <= b) ? add : 0;
+}
+// Before handing off to Think: if the stay is a night or two short of the promo, offer to add them.
+// Shown once per set of dates; resolves when the guest has chosen (or right away if no offer applies).
+const promoAsked = new Set();
+function promoNudge(placement) {
+  const st = current && current.start, en = current && current.end;
+  const add = promoShort(st, en);
+  if (!add || promoAsked.has(st + en)) return Promise.resolve();
+  promoAsked.add(st + en);
+  return new Promise((resolve) => {
+    const d = document.createElement('dialog');
+    d.className = 'promo-nudge';
+    d.innerHTML = `<button type="button" class="promo-x" aria-label="Close">×</button>
+      <p class="promo-kicker">${PROMO.name}</p>
+      <p class="promo-title">Stay ${add} more night${add > 1 ? 's' : ''}, save on all of them</p>
+      <p class="promo-text">${promoAddText(add)}.</p>
+      <div class="promo-actions"><button type="button" class="btn btn-blue" data-add>Add ${add} night${add > 1 ? 's' : ''} and continue</button>
+      <button type="button" class="text-link" data-keep>Keep ${Math.round((Date.parse(en) - Date.parse(st)) / 864e5)} nights</button></div>`;
+    document.body.append(d);
+    d.showModal();
+    track('promo_view', { placement: 'nudge-' + placement });
+    promoExtra(st, en, add).then((q) => { if (q && d.open) d.querySelector('.promo-text').textContent = promoAddText(add, q) + '.'; });
+    const done = (added) => {
+      if (added) {
+        setDates(st, addDays(en, add));
+        document.querySelectorAll('[data-promo-line]').forEach((l) => promoLine(l, st, addDays(en, add), 'suite-box'));
+      }
+      track(added ? 'promo_add_night' : 'promo_dismiss', { placement: 'nudge-' + placement, nights_added: added ? add : 0 });
+      d.close(); d.remove(); resolve();
+    };
+    d.querySelector('[data-add]').onclick = () => done(true);
+    d.querySelector('[data-keep]').onclick = () => done(false);
+    d.querySelector('.promo-x').onclick = () => { d.close(); d.remove(); track('promo_dismiss', { placement: 'nudge-' + placement }); };
+    d.addEventListener('cancel', () => { d.remove(); });
+  });
 }
 
 // Remember the guest's dates across pages, so every "Check availability" carries them.
@@ -406,8 +500,10 @@ forms.forEach((form) => {
     sync();
     track('search', { check_in: s.value, check_out: e.value, guests: Number(a ? a.value : 2), placement: form.dataset.booking });
     if (CONFIG.bookingApi) { showResults(form.dataset.booking); return; }
-    track('booking_handoff', { placement: form.dataset.booking });
-    goToBooking(bookingUrl());
+    promoNudge(form.dataset.booking).then(() => {
+      track('booking_handoff', { placement: form.dataset.booking });
+      goToBooking(bookingUrl());
+    });
   });
 });
 
@@ -423,7 +519,7 @@ document.querySelectorAll('[data-book]').forEach((link) => {
     }
     ev.preventDefault();
     if (CONFIG.bookingApi) { showResults(link.dataset.book || 'link'); return; }
-    goToBooking(bookingUrl());
+    promoNudge(link.dataset.book || 'link').then(() => goToBooking(bookingUrl()));
   });
 });
 
