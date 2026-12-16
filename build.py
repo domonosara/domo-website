@@ -1394,12 +1394,12 @@ def promotions():
         {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': _re.sub(r'<[^>]+>', '', a)}} for q, a in faq]}
     ld = [hotel_ld(pg), faq_schema, breadcrumbs_ld([('Home', ''), ('Promotions', 'promotions')])] + offers_ld
     out = head(pg, 'Domo Hotel Promotions & Promo Codes | Special Offers in Nosara',
-               'Current Domo Hotel Boutique promotions and special offers in Nosara, Costa Rica. No promo code needed: book direct and qualifying stays get the offer automatically.', og_img='158', ld=ld)
+               'Current Domo Hotel Boutique promotions, special offers and promo codes in Nosara, Costa Rica. Book direct on domonosara.com to get every offer on this page.', og_img='158', ld=ld)
     out += f'''
 <body{BODY_ATTR}>
 {header(pg)}
 <main id="main">
-  <section class="plain-hero"><div class="narrow"><p class="crumbs"><a href="{pg.link('')}">Home</a> / Promotions</p><h1>Promotions &amp; special offers</h1><p class="lede">Every current Domo Hotel Boutique offer, in one place. No promo code needed: book direct and qualifying stays get the offer automatically.</p></div></section>
+  <section class="plain-hero"><div class="narrow"><p class="crumbs"><a href="{pg.link('')}">Home</a> / Promotions</p><h1>Promotions &amp; special offers</h1><p class="lede">Every current Domo Hotel Boutique offer, in one place. Book direct on our website to get them, and if an offer needs a promo code, you’ll find it right here with the offer.</p></div></section>
   <section class="section-tight" style="padding-top:0"><div class="narrow">{''.join(cards)}</div></section>
   <section class="section-tight"><div class="narrow"><h2>Promotions FAQ</h2><div class="faq-list">{faq_html(faq)}</div></div></section>
 </main>'''
