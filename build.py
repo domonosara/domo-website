@@ -64,6 +64,9 @@ PROMOS = [
         'suites': 'All suites (Loft, King, Two-Bedroom Queen and Two-Bedroom Corner)',
         'code': None,                      # None = applied automatically, no code
         'fine': 'Valid on stays of 3 or more nights between April 12 and September 19, 2027, booked by April 30, 2027.',
+        # Short lines for the site-wide promo bar and the note beside booking buttons.
+        'bar': '<strong>Green Season Promotion:</strong> 10% off stays of 3+ nights, Apr 12 – Sep 19. Book by Apr 30.',
+        'note': 'Staying 3 or more nights between April 12 and September 19, 2027? You get 10% off automatically when you book by April 30.',
     },
 ]
 
@@ -92,6 +95,27 @@ def active_promos(today=None):
 
 def esc(s):
     return html.escape(s, quote=True)
+
+
+def promo_bar(pg):
+    # Site-wide announcement bar for the first active promo (not on /promotions/ itself).
+    ps = [p for p in active_promos() if p.get('bar')]
+    if not ps or pg.path == 'promotions':
+        return ''
+    p = ps[0]
+    return (f'<div class="promo-bar" id="promo-bar" data-promo-id="{p["id"]}" data-promo-until="{p["book_to"]}">'
+            f'<a href="{pg.link("promotions")}" data-promo="bar">{p["bar"]} <span class="promo-more">See the offer&nbsp;→</span></a>'
+            f'<button type="button" class="promo-x" aria-label="Hide this offer">×</button></div>')
+
+
+def promo_note(pg, place):
+    # One line beside a booking button: the current offer, linking to /promotions/.
+    ps = [p for p in active_promos() if p.get('note')]
+    if not ps:
+        return ''
+    p = ps[0]
+    return (f'<p class="promo-note" data-promo-until="{p["book_to"]}"><span class="promo-tag">Offer</span> {p["note"]} '
+            f'<a href="{pg.link("promotions")}" data-promo="note-{place}">Details</a></p>')
 
 
 class Page:
@@ -475,6 +499,7 @@ def header(pg, active=''):
         return ' aria-current="page"' if k == active else ''
     subs = ''.join(f'<a href="{pg.link(k)}">{SUITES[k]["h1"]}<small>{SUITES[k]["kind"]} · {SUITES[k]["sleeps"].lower()}</small></a>' for k in SUITE_ORDER)
     return f'''<a class="skip" href="#main">Skip to content</a>
+{promo_bar(pg)}
 <header class="site-header" id="header">
   <div class="wrap header-row">
     <a class="logo" href="{pg.link('')}" aria-label="Domo Hotel Boutique, home">{LOGO}</a>
@@ -788,6 +813,7 @@ def home():
       <h2>Your suite is waiting</h2>
       <p class="lede">Book directly with our team: we’ll start planning your Nosara days the moment you do.</p>
       <p style="margin-top:28px"><a class="btn btn-light" href="{TR}" data-book="footer-cta">Check availability</a></p>
+      {promo_note(pg, 'home')}
     </div>
   </section>
 </main>'''
@@ -934,6 +960,7 @@ def home_v3():
     <div class="wrap">
       <h2>Your suite is waiting</h2>
       <p style="margin-top:28px"><a class="btn btn-light" href="{TR}" data-book="footer-cta">Check availability</a></p>
+      {promo_note(pg, 'home')}
     </div>
   </section>
 </main>'''
@@ -975,6 +1002,7 @@ def stay():
       </table></div>
       <p class="muted">Every suite: kitchenette (small fridge, stove, toaster, blender, coffee maker), living room, individually controlled A/C, premium linens, local organic bath products, in-room safe, internet from three providers, six-stage water filtration and a whole-hotel generator.</p>
       <p style="margin-top:24px"><a class="btn btn-blue" href="{TR}" data-book="stay-compare">Check availability</a></p>
+      {promo_note(pg, 'stay')}
     </div>
   </section>
   <section class="section">
@@ -1042,6 +1070,7 @@ def suite_page(k):
           <label class="full">Guests<select name="number_of_adults">{''.join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n} guest{"s" if n > 1 else ""}</option>' for n in range(1, s['occ'] + 1))}</select></label>
           <button class="btn btn-blue full" type="submit">Check availability</button>
         </form>
+        {promo_note(pg, 'suite')}
         <ul class="assure">
           <li>Rated 5.0 from {REVIEWS} Google reviews</li>
           <li>Your guest experience manager from the moment you book</li>

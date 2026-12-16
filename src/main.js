@@ -410,6 +410,28 @@ document.querySelectorAll('a[href^="https://wa.me"]').forEach((l) => l.addEventL
 document.querySelectorAll('a[href^="tel:"]').forEach((l) => l.addEventListener('click', () => track('contact_phone')));
 document.querySelectorAll('a[href^="mailto:"]').forEach((l) => l.addEventListener('click', () => track('contact_email')));
 
+// ---- Promo bar + offer notes (built from PROMOS in build.py) ----
+// Hide anything whose booking window has ended, even if the site wasn't rebuilt since.
+document.querySelectorAll('[data-promo-until]').forEach((el) => { if (today > el.dataset.promoUntil) el.remove(); });
+const promoBar = document.getElementById('promo-bar');
+const promoKey = 'domo-promo-hidden';
+try { if (promoBar && sessionStorage.getItem(promoKey) === promoBar.dataset.promoId) promoBar.remove(); } catch {}
+const promoOffset = () => {
+  const bar = document.getElementById('promo-bar');
+  const h = bar ? bar.offsetHeight : 0;
+  document.documentElement.style.setProperty('--promo-offset', `${Math.max(0, h - window.scrollY)}px`);
+};
+promoOffset();
+window.addEventListener('scroll', promoOffset, { passive: true });
+window.addEventListener('resize', promoOffset);
+promoBar?.querySelector('.promo-x')?.addEventListener('click', () => {
+  try { sessionStorage.setItem(promoKey, promoBar.dataset.promoId); } catch {}
+  track('promo_dismiss', { placement: 'bar', promo_id: promoBar.dataset.promoId });
+  promoBar.remove();
+  promoOffset();
+});
+document.querySelectorAll('[data-promo]').forEach((l) => l.addEventListener('click', () => track('promo_click', { placement: l.dataset.promo })));
+
 // ---- Header: solid on scroll (home), mobile menu, mobile booking sheet ----
 const header = document.getElementById('header');
 const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
