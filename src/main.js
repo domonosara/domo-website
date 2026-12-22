@@ -56,8 +56,6 @@ document.querySelectorAll('input[type=date]').forEach((inp) => {
   inp.addEventListener('click', () => { try { inp.showPicker?.(); } catch {} });
 });
 
-// Christmas–New Year arrivals have a 3-night minimum in ThinkReservations (Dec 23 – Jan 1 arrivals).
-// This only sets the default check-out; the live results panel reads the real rules from TR.
 // Holiday minimum stay. Domo removed the 3-night holiday minimum in Think (Dec 22, 2026), so 1 = no minimum.
 // To bring one back, set nights to match Think.
 const HOLIDAY = { from: '12-23', to: '01-01', nights: 1 };
