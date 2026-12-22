@@ -55,6 +55,37 @@ IMG_DIR = SRC / 'assets' / 'img'
 import datetime as _dt
 PROMOS = [
     {
+        'id': 'contiempo',
+        'name': 'Contiempo: Plan Ahead for April',
+        'offer': '15% off your stay',
+        'intro': '<em>Con tiempo</em> means “with time to spare” in Spanish. Plan your April getaway now, take 15% off, and relax knowing you can cancel free up to 14 days before arrival.',
+        'book_from': '2026-12-22', 'book_to': '2027-01-31',
+        'stays': [('2027-04-01', '2027-04-30')],   # last night Apr 30, checkout by May 1
+        'stays_text': 'April 1 to 30, 2027',
+        'min_nights': None,
+        'suites': 'All suites',
+        'code': 'CONTIEMPO',
+        'cancellation': 'Free up to 14 days before arrival',
+        'fine': 'Valid only for new bookings. Cannot be combined with other offers.',
+        'terms': [
+            ('Offer', '15% off the nightly room rate at Domo Hotel Boutique.'),
+            ('Booking period', 'Reservations must be made by January 31, 2027, at 11:59 pm Costa Rica time.'),
+            ('Stay period', 'Valid for stays from April 1 to 30, 2027, with checkout by May 1. The offer does not apply to stays that continue into May.'),
+            ('How to book', 'Enter the code CONTIEMPO when you book. Valid only for new reservations made directly on domonosara.com. Not valid on Booking.com, Expedia, Airbnb or other third-party sites.'),
+            ('Cancellation', 'Cancel at least 14 days before arrival for a full refund. Cancellations made less than 14 days before arrival, no-shows and early departures are non-refundable.'),
+            ('Changes', 'Date changes are subject to availability. If the new dates fall outside the stay period, the discount no longer applies and the current rate will be charged.'),
+            ('Other offers', 'Cannot be combined with any other promotion, discount or code, or applied to existing reservations.'),
+            ('Discount', 'Applies to the room rate only, not to taxes, fees or extra services.'),
+            ('Availability', 'Subject to availability. The discount has no cash value.'),
+        ],
+        'faq': [
+            ('What if my plans change?', 'Cancel at least 14 days before arrival and you’ll get a full refund.'),
+            ('Can I combine this with the Green Season Promotion?', 'No, only one offer applies per booking. If your dates qualify for both, you can choose either one at checkout.'),
+        ],
+        # Site-wide top bar (the first active promo with a bar is shown).
+        'bar': '<strong>April, with time to spare.</strong> Book by January 31 with code CONTIEMPO for 15% off and free cancellation up to 14 days before arrival.',
+    },
+    {
         'id': 'book-early-2027',
         'name': 'Green Season Promotion',
         'offer': '10% off stays of 3 or more nights',
@@ -92,6 +123,17 @@ def active_promos(today=None):
 
 def esc(s):
     return html.escape(s, quote=True)
+
+
+def promo_bar(pg):
+    # Site-wide announcement bar for the first active promo that has one (not on /promotions/ itself).
+    ps = [p for p in active_promos() if p.get('bar')]
+    if not ps or pg.path == 'promotions':
+        return ''
+    p = ps[0]
+    return (f'<div class="promo-bar" id="promo-bar" data-promo-id="{p["id"]}" data-promo-until="{p["book_to"]}">'
+            f'<a href="{pg.link("promotions")}#{p["id"]}" data-promo="bar">{p["bar"]} <span class="promo-more">See the offer&nbsp;→</span></a>'
+            f'<button type="button" class="promo-x" aria-label="Hide this offer">×</button></div>')
 
 
 class Page:
@@ -475,6 +517,7 @@ def header(pg, active=''):
         return ' aria-current="page"' if k == active else ''
     subs = ''.join(f'<a href="{pg.link(k)}">{SUITES[k]["h1"]}<small>{SUITES[k]["kind"]} · {SUITES[k]["sleeps"].lower()}</small></a>' for k in SUITE_ORDER)
     return f'''<a class="skip" href="#main">Skip to content</a>
+{promo_bar(pg)}
 <header class="site-header" id="header">
   <div class="wrap header-row">
     <a class="logo" href="{pg.link('')}" aria-label="Domo Hotel Boutique, home">{LOGO}</a>
@@ -1324,6 +1367,7 @@ def policies():
     <p><strong>Green season: May 1 – October 31.</strong> A 50% deposit is charged at the time of booking. The remaining 50% will be charged 30 days in advance of arrival. If the reservation is cancelled or modified within 30 days of the arrival date, the full reservation will be charged.</p>
     <p>If your plans change after your reservation is confirmed, cancellation notice is required in advance per the schedules above. If you cancel before these deadlines, your deposit is refunded minus a $120 cancellation fee.</p>
     <p>In all seasons, 100% of the reservation will be charged in the case of a no-show. Should you depart earlier than your scheduled check-out date, the unused nights on your original reservation cannot be refunded.</p>
+    <p><strong>Promotions:</strong> some promotions have their own cancellation terms, which apply in place of the standard policy above. Please see the promotion details on our <a href="{pg.link('promotions')}">promotions page</a>.</p>
     <h2>Check-in and check-out</h2>
     <ul><li>Check-in is available from 3 pm.</li><li>Check-out is at 11 am.</li><li>For late arrivals or special accommodations, please contact the reservations team.</li></ul>
     <h2>Minimum stay</h2>
@@ -1359,34 +1403,50 @@ def promotions():
     for p in promos:
         name = esc(p['name']) if p['name'] else pending
         offer = esc(p['offer']) if p['offer'] else pending
-        stays = ' and '.join(f'{_fmt(a)} – {_fmt(b)}' for a, b in p['stays'])
+        stays = p.get('stays_text') or ' and '.join(f'{_fmt(a)} – {_fmt(b)}' for a, b in p['stays'])
+        min_stay = f'{p["min_nights"]} nights' if p.get('min_nights') else 'None'
+        cancel = f'<li><strong>Cancellation</strong> <span>{esc(p["cancellation"])}</span></li>' if p.get('cancellation') else ''
+        intro = f'<p>{p["intro"]}</p>' if p.get('intro') else ''
+        # With a code, link straight to Think with the code filled in (a plain link, so main.js doesn't rewrite it).
+        book_btn = (f'<a class="btn btn-blue" href="{TR}/availability?coupon_code={p["code"]}" data-promo="promo-{p["id"]}">Check availability with code {esc(p["code"])}</a>'
+                    if p.get('code') else f'<a class="btn btn-blue" href="{TR}" data-book="promo-{p["id"]}">Check availability</a>')
+        terms = ''
+        if p.get('terms'):
+            terms = ('<details class="promo-tc"><summary>Terms and conditions</summary><ol>'
+                     + ''.join(f'<li><strong>{esc(k)}:</strong> {esc(v)}</li>' for k, v in p['terms'])
+                     + '</ol><p>All other Domo booking policies apply.</p></details>')
         code = (f'Use code <strong>{esc(p["code"])}</strong> when you book.' if p['code']
                 else 'No promo code needed: the offer is applied automatically when your dates qualify.')
         cards.append(f'''<article class="promo" id="{p["id"]}">
       <p class="promo-kicker">Current offer</p>
       <h2>{name}</h2>
       <p class="promo-offer">{offer}</p>
+      {intro}
       <ul class="promo-terms">
         <li><strong>Book by</strong> <span>{_fmt(p["book_to"])}</span></li>
         <li><strong>Stay dates</strong> <span>{stays}</span></li>
-        <li><strong>Minimum stay</strong> <span>{p["min_nights"]} nights</span></li>
+        <li><strong>Minimum stay</strong> <span>{min_stay}</span></li>
         <li><strong>Suites</strong> <span>{esc(p["suites"])}</span></li>
         <li><strong>Promo code</strong> <span>{code}</span></li>
+        {cancel}
       </ul>
-      <p><a class="btn btn-blue" href="{TR}" data-book="promo-{p["id"]}">Check availability</a></p>
+      <p>{book_btn}</p>
       <p class="promo-fine">{esc(p["fine"])} Subject to availability. Offer applies to bookings made directly on domonosara.com. See our <a href="{pg.link('policies')}">policies</a> for payment and cancellation terms.</p>
+      {terms}
     </article>''')
         if p['name'] and p['offer']:
             offers_ld.append({'@type': 'Offer', '@id': f'{SITE}/promotions/#{p["id"]}', 'name': p['name'], 'description': p['offer'],
                               'url': f'{SITE}/promotions/#{p["id"]}', 'validFrom': p['book_from'], 'validThrough': p['book_to'],
-                              'eligibleDuration': {'@type': 'QuantitativeValue', 'minValue': p['min_nights'], 'unitCode': 'DAY'},
                               'offeredBy': {'@id': f'{SITE}/#hotel'}})
+            if p.get('min_nights'):
+                offers_ld[-1]['eligibleDuration'] = {'@type': 'QuantitativeValue', 'minValue': p['min_nights'], 'unitCode': 'DAY'}
     if not cards:
         cards.append('<p class="lede">There are no special offers running right now. Join Letters from Nosara at the bottom of this page and we’ll tell you when the next one opens.</p>')
     faq = [
-        ('Do I need a Domo promo code?', 'Not for our current offers. When your dates qualify and you book directly on our website, the promotion is applied automatically. If an offer ever needs a code, we list it on this page.'),
+        ('Do I need a Domo promo code?', 'Only for offers that say so. Each offer on this page shows its promo code, or says it’s applied automatically when your dates qualify. Enter the code in “Special Rates &amp; Codes” when you search on our booking page.'),
         ('Where can I find Domo Hotel Boutique promotions?', 'Right here. This page lists every current Domo promotion and special offer, and we update it whenever a new one launches. Subscribers to our newsletter, Letters from Nosara, hear about new offers first.'),
         ('Do the promotions apply on Booking.com, Expedia or Airbnb?', 'Our promotions are for bookings made directly with Domo on domonosara.com.'),
+    ] + [qa for p in promos for qa in p.get('faq', [])] + [
         ('How do I book a promotion?', f'Tap Check availability and choose stay dates that fit the offer; the discount shows in your total before you pay. Questions? <a href="{WA}">WhatsApp us</a>, call <a href="tel:{US_TEL}">{US_DISPLAY}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.'),
     ]
     import re as _re
