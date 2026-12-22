@@ -82,6 +82,9 @@ PROMOS = [
             ('What if my plans change?', 'Cancel at least 14 days before arrival and you’ll get a full refund.'),
             ('Can I combine this with the Green Season Promotion?', 'No, only one offer applies per booking. If your dates qualify for both, you can choose either one at checkout.'),
         ],
+        # Corner pop-up card (main.js shows it once per visit, after 15 s or half-way down the page).
+        'card_title': 'April, with time to spare',
+        'card': 'Plan ahead and take 15% off April stays with code CONTIEMPO. Book by January 31, and cancel free up to 14 days before arrival.',
         # Site-wide top bar (the first active promo with a bar is shown).
         'bar': '<strong>April, with time to spare.</strong> Book by January 31 with code CONTIEMPO for 15% off and free cancellation up to 14 days before arrival.',
     },
@@ -123,6 +126,18 @@ def active_promos(today=None):
 
 def esc(s):
     return html.escape(s, quote=True)
+
+
+def promo_card(pg):
+    # Small corner card for the first active promo that has one (not on /promotions/ itself).
+    ps = [p for p in active_promos() if p.get('card')]
+    if not ps or pg.path == 'promotions':
+        return ''
+    p = ps[0]
+    return (f'<aside class="promo-card" id="promo-card" hidden aria-label="Current offer" data-promo-id="{p["id"]}" data-promo-until="{p["book_to"]}">'
+            f'<button type="button" class="promo-x" aria-label="Close">×</button>'
+            f'<p class="promo-kicker">Current offer</p><p class="promo-title">{esc(p.get("card_title") or p["name"])}</p><p class="promo-text">{esc(p["card"])}</p>'
+            f'<a class="btn btn-blue" href="{pg.link("promotions")}#{p["id"]}" data-promo="card">See the offer</a></aside>')
 
 
 def promo_bar(pg):
@@ -577,6 +592,7 @@ def footer(pg):
   </div>
 </footer>
 <a class="wa-float" href="{WA}" aria-label="Chat with Domo on WhatsApp">{I_WA}</a>
+{promo_card(pg)}
 {gate_body() if STAGING else ''}
 {results_panel(pg) if V2 else ''}
 <script src="{pg.p}main.js?v={ASSET_V}" defer></script>
